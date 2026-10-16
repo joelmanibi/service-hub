@@ -134,6 +134,7 @@ const OTHER_PRODUIT_OCEANE = "__autre__";
 const inventaireFormSchema = z.object({
   ip: z.string().trim().min(1, "L'IP est requise.").max(45),
   nomServeur: z.string().trim().min(1, "Le nom du serveur est requis.").max(150),
+  environmentId: z.string().optional(),
 });
 
 const composantFormSchema = z.object({
@@ -270,7 +271,9 @@ type InstanceFormModalProps = {
  * éditable via `useFieldArray` (ajout/suppression de lignes nom +
  * description), chacun avec ses propres inventaires (ip + nom de serveur)
  * imbriqués — cf. ComposantFieldGroup, qui porte le `useFieldArray`
- * imbriqué correspondant, ainsi que son sélecteur de plateforme
+ * imbriqué correspondant (chaque inventaire peut préciser son
+ * environnement, limité aux environnements cochés pour l'instance via
+ * `watch("environmentIds")`), ainsi que son sélecteur de plateforme
  * (`platformId`, facultatif) : les options proposées sont limitées aux
  * plateformes des hébergements actuellement cochés (`hostingIds`,
  * réactif via `watch`) — un composant tourne forcément sur un hébergement
@@ -347,6 +350,7 @@ export default function InstanceFormModal({
         inventaires: composant.inventaires.map((inventaire) => ({
           ip: inventaire.ip,
           nomServeur: inventaire.nomServeur,
+          environmentId: inventaire.environmentId ? String(inventaire.environmentId) : "",
         })),
       })) ?? [],
       supportLevels: instance?.supportLevels.map((supportLevel) => ({
@@ -383,6 +387,14 @@ export default function InstanceFormModal({
   // composants (modèle + résolution des libellés).
   const importablePlatforms = selectedHostings.flatMap((hosting) =>
     hosting.platforms.map((platform) => ({ id: platform.id, name: platform.name, hostingName: hosting.name }))
+  );
+
+  // Environnements sélectionnables pour un serveur (inventaire) : ceux
+  // cochés pour l'instance — un serveur est forcément déployé dans un
+  // environnement de son instance. Réactif, comme les plateformes.
+  const environmentIdsValue = watch("environmentIds") ?? [];
+  const availableEnvironments = environments.filter((environment) =>
+    environmentIdsValue.includes(String(environment.id))
   );
 
   const produitOceaneValue = watch("produitOceane") ?? "";
@@ -866,6 +878,7 @@ export default function InstanceFormModal({
             <div className="mb-2">
               <ComposantExcelImport
                 platforms={importablePlatforms}
+                environments={availableEnvironments}
                 getCurrentComposants={() => getValues("composants") ?? []}
                 onApply={(composants) => {
                   replaceComposants(composants);
@@ -886,6 +899,7 @@ export default function InstanceFormModal({
                 errors={errors}
                 composantIndex={index}
                 availablePlatforms={availablePlatforms}
+                availableEnvironments={availableEnvironments}
                 onRemove={() => removeComposant(index)}
               />
             ))}

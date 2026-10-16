@@ -61,7 +61,12 @@ const INSTANCE_INCLUDES = [
     attributes: ['id', 'name', 'description'],
     include: [
       { model: Platform, as: 'platform', attributes: ['id', 'name', 'hostingId'] },
-      { model: Inventaire, as: 'inventaires', attributes: ['id', 'ip', 'nomServeur'] },
+      {
+        model: Inventaire,
+        as: 'inventaires',
+        attributes: ['id', 'ip', 'nomServeur'],
+        include: [{ model: Environment, as: 'environment', attributes: REF_ATTRIBUTES }],
+      },
     ],
   },
   {
@@ -124,6 +129,7 @@ function toIntegrationInstance(instance) {
         id: inventaire.id,
         ip: inventaire.ip,
         nomServeur: inventaire.nomServeur,
+        environment: toRef(inventaire.environment),
       })),
     })),
     supportLevels: instance.instanceSupportLevels.map((assignment) => ({
@@ -227,8 +233,81 @@ async function listPodInstances(podRef, query) {
   return { pod: toRef(pod), ...result };
 }
 
+// Instances supprimées (suppression douce) : une liste paginée des
+// instances actives ne permet pas à une application tierce de détecter
+// une suppression — d'où cette route dédiée, qui ne renvoie que
+// l'identité de l'instance et sa date de suppression.
+async function listDeletedInstances({ since }) {
+  const instances = await Instance.findAll({
+    paranoid: false,
+    where: { deletedAt: since ? { [Op.gte]: since } : { [Op.ne]: null } },
+    attributes: ['id', 'code', 'name', 'deletedAt'],
+    order: [['id', 'ASC']],
+  });
+
+  return instances.map((instance) => ({
+    id: instance.id,
+    code: instance.code,
+    name: instance.name,
+    deletedAt: instance.deletedAt,
+  }));
+}
+
+// Référentiels : listes complètes (non paginées, volumétrie faible) des
+// pays, clients, services et environnements, y compris ceux qui ne sont
+// encore rattachés à aucune instance.
+async function listCountries() {
+  const countries = await Country.findAll({ attributes: REF_ATTRIBUTES, order: [['id', 'ASC']] });
+  return countries.map(toRef);
+}
+
+async function listClients() {
+  const clients = await Client.findAll({
+    attributes: [...REF_ATTRIBUTES, 'description'],
+    include: [
+      { model: Country, as: 'country', attributes: REF_ATTRIBUTES },
+      { model: TypeClient, as: 'typeClient', attributes: REF_ATTRIBUTES },
+    ],
+    order: [['id', 'ASC']],
+  });
+
+  return clients.map((client) => ({
+    id: client.id,
+    code: client.code,
+    name: client.name,
+    description: client.description,
+    country: toRef(client.country),
+    typeClient: toRef(client.typeClient),
+  }));
+}
+
+async function listServices() {
+  const services = await Service.findAll({
+    attributes: REF_ATTRIBUTES,
+    include: [{ model: ServiceType, as: 'serviceType', attributes: REF_ATTRIBUTES }],
+    order: [['id', 'ASC']],
+  });
+
+  return services.map((service) => ({
+    id: service.id,
+    code: service.code,
+    name: service.name,
+    serviceType: toRef(service.serviceType),
+  }));
+}
+
+async function listEnvironments() {
+  const environments = await Environment.findAll({ attributes: REF_ATTRIBUTES, order: [['id', 'ASC']] });
+  return environments.map(toRef);
+}
+
 module.exports = {
   listInstances,
   getInstanceById,
   listPodInstances,
+  listDeletedInstances,
+  listCountries,
+  listClients,
+  listServices,
+  listEnvironments,
 };

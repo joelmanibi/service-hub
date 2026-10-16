@@ -37,6 +37,8 @@ interface RawInventaire {
   id: number;
   ip: string;
   nomServeur: string;
+  environmentId: number | null;
+  environment?: RawReferenceItem | null;
 }
 
 interface RawComposant {
@@ -81,14 +83,18 @@ export interface Inventaire {
   id: number;
   ip: string;
   nomServeur: string;
+  environmentId: number | null;
+  environmentName: string | null;
 }
 
 // Payload d'un inventaire envoyé au backend : pas d'`id`, la liste
 // complète remplace les inventaires existants du composant côté service
 // (pas de diff par id — cf. modules/instance/service.js#syncComposants).
+// `environmentId` référence le référentiel settings.Environment, facultatif.
 export interface InventaireInput {
   ip: string;
   nomServeur: string;
+  environmentId?: number | null;
 }
 
 export interface Composant {
@@ -222,7 +228,13 @@ function toManagedInstance(raw: RawInstance): ManagedInstance {
       description: composant.description,
       platformId: composant.platformId,
       platformName: composant.platform?.name ?? null,
-      inventaires: composant.inventaires ?? [],
+      inventaires: (composant.inventaires ?? []).map((inventaire) => ({
+        id: inventaire.id,
+        ip: inventaire.ip,
+        nomServeur: inventaire.nomServeur,
+        environmentId: inventaire.environmentId,
+        environmentName: inventaire.environment?.name ?? null,
+      })),
     })),
     supportLevels: (raw.instanceSupportLevels ?? []).map((instanceSupportLevel) => ({
       id: instanceSupportLevel.id,

@@ -4,6 +4,7 @@ import { useState, type ChangeEvent } from "react";
 import ExcelJS from "exceljs";
 import { parseCsvFile } from "@/lib/csv";
 import { parseExcel } from "@/lib/excel";
+import type { Environment } from "@/services/environments.service";
 import type { InstanceFormValues } from "./InstanceFormModal";
 
 type ComposantValue = NonNullable<InstanceFormValues["composants"]>[number];
@@ -18,6 +19,9 @@ type ComposantExcelImportProps = {
   // Plateformes des hébergements cochés pour l'instance — les seules
   // qu'un composant peut référencer (même règle que la saisie manuelle).
   platforms: ImportablePlatform[];
+  // Environnements cochés pour l'instance — les seuls qu'un serveur peut
+  // référencer (même règle que la saisie manuelle).
+  environments: Environment[];
   getCurrentComposants: () => ComposantValue[];
   onApply: (composants: ComposantValue[]) => void;
 };
@@ -37,6 +41,7 @@ type Analysis = {
 
 const EXCEL_EXTENSIONS = [".xlsx", ".xls"];
 const REFERENCE_SHEET_NAME = "Plateformes";
+const ENVIRONMENT_SHEET_NAME = "Environnements";
 const TEMPLATE_MAX_ROWS = 500;
 
 const HEADER_ALIASES = {
@@ -45,6 +50,7 @@ const HEADER_ALIASES = {
   plateforme: ["plateforme", "platform"],
   ip: ["ip", "adresse ip", "@ip"],
   nomServeur: ["nom serveur", "nom du serveur", "nom de serveur", "serveur", "hostname"],
+  environnement: ["environnement", "environment", "env"],
 } as const;
 
 const IPV4_PATTERN = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
@@ -64,10 +70,10 @@ function isExcelFile(file: File): boolean {
 }
 
 // Modèle .xlsx : une ligne = un serveur (IP + nom) d'un composant ;
-// plusieurs lignes portant le même composant sont regroupées. Liste
-// déroulante sur la colonne Plateforme (plateformes des hébergements
-// cochés dans le formulaire).
-async function buildTemplate(platforms: ImportablePlatform[]): Promise<Blob> {
+// plusieurs lignes portant le même composant sont regroupées. Listes
+// déroulantes sur les colonnes Plateforme (plateformes des hébergements
+// cochés dans le formulaire) et Environnement (environnements cochés).
+async function buildTemplate(platforms: ImportablePlatform[], environments: Environment[]): Promise<Blob> {
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet("Composants");
   sheet.columns = [
@@ -76,6 +82,7 @@ async function buildTemplate(platforms: ImportablePlatform[]): Promise<Blob> {
     { header: "Plateforme", key: "plateforme", width: 22 },
     { header: "IP", key: "ip", width: 18 },
     { header: "Nom serveur", key: "nomServeur", width: 24 },
+    { header: "Environnement", key: "environnement", width: 20 },
   ];
   const header = sheet.getRow(1);
   header.font = { bold: true, color: { argb: "FFFFFFFF" } };
@@ -89,6 +96,7 @@ async function buildTemplate(platforms: ImportablePlatform[]): Promise<Blob> {
     plateforme: examplePlatform,
     ip: "10.0.0.11",
     nomServeur: "srv-app-01",
+    environnement: environments[0]?.name ?? "",
   });
   sheet.addRow({ composant: "Serveur applicatif", ip: "10.0.0.12", nomServeur: "srv-app-02" });
   sheet.addRow({ composant: "Base de données", ip: "10.0.0.21", nomServeur: "srv-db-01" });
@@ -114,6 +122,24 @@ async function buildTemplate(platforms: ImportablePlatform[]): Promise<Blob> {
     }
   }
 
+  const environmentSheet = workbook.addWorksheet(ENVIRONMENT_SHEET_NAME);
+  environmentSheet.columns = [
+    { header: "Environnement", key: "name", width: 24 },
+    { header: "Code", key: "code", width: 14 },
+  ];
+  environmentSheet.getRow(1).font = { bold: true };
+  environments.forEach((environment) => environmentSheet.addRow({ name: environment.name, code: environment.code }));
+
+  if (environments.length > 0) {
+    for (let row = 2; row <= TEMPLATE_MAX_ROWS; row += 1) {
+      sheet.getCell(`F${row}`).dataValidation = {
+        type: "list",
+        allowBlank: true,
+        formulae: [`'${ENVIRONMENT_SHEET_NAME}'!$A$2:$A$${environments.length + 1}`],
+      };
+    }
+  }
+
   const buffer = await workbook.xlsx.writeBuffer();
   return new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
@@ -125,6 +151,7 @@ async function buildTemplate(platforms: ImportablePlatform[]): Promise<Blob> {
 function analyze(
   fileRows: string[][],
   platforms: ImportablePlatform[],
+  environments: Environment[],
   currentComposants: ComposantValue[],
   mode: ImportMode
 ): { analysis: Analysis | null; formatError: string | null } {
@@ -139,6 +166,7 @@ function analyze(
     plateforme: columnIndex(HEADER_ALIASES.plateforme),
     ip: columnIndex(HEADER_ALIASES.ip),
     nomServeur: columnIndex(HEADER_ALIASES.nomServeur),
+    environnement: columnIndex(HEADER_ALIASES.environnement),
   };
 
   if (indexes.composant === -1) {
@@ -152,7 +180,10 @@ function analyze(
 
   const composants: ComposantValue[] =
     mode === "merge"
-      ? currentComposants.map((composant) => ({ ...composant, inventaires: [...(composant.inventaires ?? [])] }))
+      ? currentComposants.map((composant) => ({
+          ...composant,
+          inventaires: (composant.inventaires ?? []).map((inventaire) => ({ ...inventaire })),
+        }))
       : [];
   const byName = new Map(composants.map((composant) => [normalize(composant.name), composant]));
 
@@ -172,6 +203,7 @@ function analyze(
     const platformLabel = cell(cells, indexes.plateforme);
     const ip = cell(cells, indexes.ip);
     const nomServeur = cell(cells, indexes.nomServeur);
+    const environmentLabel = cell(cells, indexes.environnement);
     const fail = (message: string) => analysis.errors.push({ rowNumber, message });
 
     if (!name) return fail("Composant manquant.");
@@ -198,6 +230,21 @@ function analyze(
       platformId = String(matches[0].id);
     }
 
+    // Environnement reconnu par son nom ou son code (ex. "Production" ou "PROD").
+    let environmentId = "";
+    if (environmentLabel) {
+      if (!ip) return fail("Environnement renseigné sans serveur (IP + nom de serveur).");
+      const match = environments.find(
+        (environment) =>
+          normalize(environment.name) === normalize(environmentLabel) ||
+          normalize(environment.code) === normalize(environmentLabel)
+      );
+      if (!match) {
+        return fail(`Environnement "${environmentLabel}" introuvable parmi les environnements cochés de l'instance.`);
+      }
+      environmentId = String(match.id);
+    }
+
     analysis.validRows += 1;
 
     let composant = byName.get(normalize(name));
@@ -213,13 +260,15 @@ function analyze(
 
     if (ip) {
       const inventaires = composant.inventaires ?? [];
-      const exists = inventaires.some(
+      const existing = inventaires.find(
         (inventaire) => inventaire.ip === ip && normalize(inventaire.nomServeur) === normalize(nomServeur)
       );
-      if (exists) {
+      if (existing) {
+        // Serveur déjà présent : on complète seulement son environnement.
+        if (environmentId) existing.environmentId = environmentId;
         analysis.inventairesSkipped += 1;
       } else {
-        composant.inventaires = [...inventaires, { ip, nomServeur }];
+        composant.inventaires = [...inventaires, { ip, nomServeur, environmentId }];
         analysis.inventairesAdded += 1;
       }
     }
@@ -236,7 +285,12 @@ function analyze(
  * corriger. Rien n'est envoyé au backend avant l'enregistrement de
  * l'instance (même payload `composants` que la saisie manuelle).
  */
-export default function ComposantExcelImport({ platforms, getCurrentComposants, onApply }: ComposantExcelImportProps) {
+export default function ComposantExcelImport({
+  platforms,
+  environments,
+  getCurrentComposants,
+  onApply,
+}: ComposantExcelImportProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<ImportMode>("merge");
   const [fileRows, setFileRows] = useState<string[][] | null>(null);
@@ -248,7 +302,7 @@ export default function ComposantExcelImport({ platforms, getCurrentComposants, 
   // Recalculée à chaque rendu : suit le mode choisi et les plateformes
   // disponibles (si l'utilisateur coche un hébergement entre-temps).
   const { analysis, formatError: analysisError } = fileRows
-    ? analyze(fileRows, platforms, getCurrentComposants(), mode)
+    ? analyze(fileRows, platforms, environments, getCurrentComposants(), mode)
     : { analysis: null, formatError: null };
   const error = formatError ?? analysisError;
 
@@ -261,7 +315,7 @@ export default function ComposantExcelImport({ platforms, getCurrentComposants, 
   const handleDownloadTemplate = async () => {
     setIsBuildingTemplate(true);
     try {
-      const blob = await buildTemplate(platforms);
+      const blob = await buildTemplate(platforms, environments);
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -350,6 +404,14 @@ export default function ComposantExcelImport({ platforms, getCurrentComposants, 
           <i className="bi bi-info-circle me-1" aria-hidden="true" />
           Aucune plateforme disponible : cochez d&apos;abord les hébergements de l&apos;instance (étape 1) pour
           pouvoir renseigner la colonne Plateforme.
+        </p>
+      )}
+
+      {environments.length === 0 && (
+        <p className="small text-warning-emphasis mb-2">
+          <i className="bi bi-info-circle me-1" aria-hidden="true" />
+          Aucun environnement disponible : cochez d&apos;abord les environnements de l&apos;instance (étape 1) pour
+          pouvoir renseigner la colonne Environnement.
         </p>
       )}
 

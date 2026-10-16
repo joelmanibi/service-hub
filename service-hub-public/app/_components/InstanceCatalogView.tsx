@@ -9,6 +9,7 @@ import Pagination from "./Pagination";
 import Header from "./Header";
 import InstanceFiltersPanel from "./InstanceFiltersPanel";
 import ActiveFilters, { type ActiveFilterChip } from "./ActiveFilters";
+import ExportInstancesButton, { type ExportFilter } from "./ExportInstancesButton";
 import type { FilterOption } from "./FilterSection";
 import styles from "./CatalogView.module.scss";
 
@@ -207,6 +208,18 @@ export default function InstanceCatalogView({ service, instances, loadError }: I
     ...selectedPlatforms.map((label) => ({ key: `platform-${label}`, label, onRemove: () => togglePlatform(label) })),
   ];
 
+  // Résumé des filtres repris dans le fichier exporté (informatif : ce
+  // sont les ids des instances affichées qui déterminent le contenu).
+  const exportFilters: ExportFilter[] = [
+    ...(service ? [{ label: "Service", values: [service.name] }] : []),
+    { label: "Services", values: selectedServices },
+    { label: "Statuts", values: selectedStatuses },
+    { label: "Pays", values: selectedCountries },
+    { label: "Hébergements", values: selectedHostings },
+    { label: "Plateformes", values: selectedPlatforms },
+    { label: "POD", values: selectedPods },
+  ];
+
   const filtersPanelProps = {
     hasActiveFilters,
     onReset: resetFilters,
@@ -315,10 +328,19 @@ export default function InstanceCatalogView({ service, instances, loadError }: I
             </button>
           </div>
 
-          <p className="text-body-secondary small mb-3">
-            {instances.length} instance{instances.length > 1 ? "s" : ""} disponible{instances.length > 1 ? "s" : ""} ·{" "}
-            {filteredInstances.length} affichée{filteredInstances.length > 1 ? "s" : ""}
-          </p>
+          <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+            <p className="text-body-secondary small mb-0">
+              {instances.length} instance{instances.length > 1 ? "s" : ""} disponible{instances.length > 1 ? "s" : ""} ·{" "}
+              {filteredInstances.length} affichée{filteredInstances.length > 1 ? "s" : ""}
+            </p>
+            {!loadError && instances.length > 0 && (
+              <ExportInstancesButton
+                instanceIds={filteredInstances.map((instance) => instance.id)}
+                search={search.trim()}
+                filters={exportFilters}
+              />
+            )}
+          </div>
 
           <ActiveFilters chips={activeFilterChips} />
 

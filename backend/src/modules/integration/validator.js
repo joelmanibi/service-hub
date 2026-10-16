@@ -24,6 +24,12 @@ const listInstancesQuerySchema = Joi.object({
   updatedSince: Joi.date().iso(),
 });
 
+// Instances supprimées depuis cette date (ISO 8601), bornes incluses ;
+// sans `since`, toutes les instances supprimées.
+const deletedInstancesQuerySchema = Joi.object({
+  since: Joi.date().iso(),
+});
+
 // POD désigné par son code (ex. "WECA"), son nom ou son id.
 const podParamSchema = Joi.object({
   pod: Joi.string().trim().min(1).max(150).required(),
@@ -35,6 +41,7 @@ const podInstancesQuerySchema = listInstancesQuerySchema.keys({ podId: Joi.forbi
 module.exports = {
   idParamSchema,
   listInstancesQuerySchema,
+  deletedInstancesQuerySchema,
   podParamSchema,
   podInstancesQuerySchema,
 };

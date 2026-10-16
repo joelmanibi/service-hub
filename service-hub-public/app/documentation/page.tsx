@@ -34,6 +34,8 @@ const TOC: { id: string; label: string; sub?: boolean }[] = [
   { id: "liste-instances", label: "Lister les instances", sub: true },
   { id: "instance-par-id", label: "Fiche d'une instance", sub: true },
   { id: "instances-par-pod", label: "Instances d'un POD", sub: true },
+  { id: "instances-supprimees", label: "Instances supprimées", sub: true },
+  { id: "referentiels", label: "Référentiels", sub: true },
   { id: "modele", label: "Modèle de données" },
   { id: "pagination", label: "Pagination et synchronisation" },
   { id: "erreurs", label: "Codes d'erreur" },
@@ -150,8 +152,8 @@ const INSTANCE_EXAMPLE = `{
       "description": null,
       "platform": { "id": 4, "name": "OPC_OBW", "hostingId": 3 },
       "inventaires": [
-        { "id": 46, "ip": "10.0.0.11", "nomServeur": "srv-app-01" },
-        { "id": 47, "ip": "10.0.0.12", "nomServeur": "srv-app-02" }
+        { "id": 46, "ip": "10.0.0.11", "nomServeur": "srv-app-01", "environment": { "id": 5, "code": "PROD", "name": "Production" } },
+        { "id": 47, "ip": "10.0.0.12", "nomServeur": "srv-app-02", "environment": null }
       ]
     }
   ],
@@ -479,6 +481,25 @@ export default async function DocumentationPage() {
                     </td>
                     <td>Instances d&apos;un POD (désigné par son code, son nom ou son id)</td>
                   </tr>
+                  <tr>
+                    <td>GET</td>
+                    <td>
+                      <a href="#instances-supprimees">
+                        <code>/integration/instances/deleted</code>
+                      </a>
+                    </td>
+                    <td>Instances supprimées, pour répercuter les suppressions</td>
+                  </tr>
+                  <tr>
+                    <td>GET</td>
+                    <td>
+                      <a href="#referentiels">
+                        <code>/integration/countries</code>, <code>/clients</code>, <code>/services</code>,{" "}
+                        <code>/environments</code>
+                      </a>
+                    </td>
+                    <td>Référentiels complets (pays, clients, services, environnements)</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -616,6 +637,71 @@ export default async function DocumentationPage() {
               POD inconnu : <code>404</code> avec <code>{'"message": "POD introuvable : \\"XYZ\\""'}</code>.
             </p>
 
+            <h3 id="instances-supprimees">Instances supprimées</h3>
+            <Endpoint path="/integration/instances/deleted" />
+            <p>
+              Renvoie les instances supprimées (non paginé), sous la forme{" "}
+              <code>{"[{ id, code, name, deletedAt }]"}</code>. Permet de répercuter les suppressions dans une copie
+              locale sans tout retélécharger.
+            </p>
+            <ParamTable
+              rows={[
+                {
+                  name: "since",
+                  type: "date ISO 8601",
+                  description: "Uniquement les instances supprimées depuis cette date (incluse). Sans ce paramètre : toutes.",
+                },
+              ]}
+            />
+            <CodeTabs samples={samples(baseUrl, "/integration/instances/deleted?since=2026-10-01T06:00:00Z")} />
+
+            <h3 id="referentiels">Référentiels</h3>
+            <p>
+              Listes complètes (non paginées), y compris les éléments encore rattachés à aucune instance — utiles pour
+              alimenter les listes de référence d&apos;une application tierce.
+            </p>
+            <div className="table-responsive mb-3">
+              <table className={`table table-sm align-middle ${styles.paramTable}`}>
+                <thead className="table-light">
+                  <tr>
+                    <th scope="col">Route</th>
+                    <th scope="col">Éléments renvoyés</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <code>/integration/countries</code>
+                    </td>
+                    <td>Référence (pays)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>/integration/clients</code>
+                    </td>
+                    <td>
+                      <code>{"{ id, code, name, description, country, typeClient }"}</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>/integration/services</code>
+                    </td>
+                    <td>
+                      <code>{"{ id, code, name, serviceType }"}</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>/integration/environments</code>
+                    </td>
+                    <td>Référence (environnement)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <CodeTabs samples={samples(baseUrl, "/integration/clients")} />
+
             <h2 id="modele">Modèle de données</h2>
             <h3>Instance</h3>
             <ParamTable
@@ -675,6 +761,11 @@ export default async function DocumentationPage() {
                 { name: "id", type: "entier", description: "Identifiant." },
                 { name: "ip", type: "texte", description: "Adresse IP (IPv4 ou IPv6)." },
                 { name: "nomServeur", type: "texte", description: "Nom du serveur." },
+                {
+                  name: "environment",
+                  type: "référence | null",
+                  description: "Environnement du serveur (DEV, PREPROD, PROD…), null s'il n'est pas renseigné.",
+                },
               ]}
             />
             <h3>Niveau de support</h3>
@@ -765,8 +856,9 @@ export default async function DocumentationPage() {
             />
             <Callout>
               Une instance <strong>supprimée</strong> n&apos;apparaît plus dans les réponses. Pour détecter les
-              suppressions, refaites périodiquement (par exemple chaque nuit) une récupération complète et comparez les{" "}
-              <code>id</code>.
+              suppressions, appelez <a href="#instances-supprimees">/integration/instances/deleted</a> avec{" "}
+              <code>since=&lt;heure mémorisée&gt;</code>. Une modification limitée aux composants ou aux serveurs
+              d&apos;une instance met aussi à jour son <code>updatedAt</code>.
             </Callout>
 
             <h2 id="erreurs">Codes d&apos;erreur</h2>

@@ -41,7 +41,8 @@
  *                         référencée est supprimée (`onDelete: SET NULL`,
  *                         cf. migration 20260831093000).
  *  - Inventaire            inventaire(s) d'un Composant (ip + nom de
- *                         serveur, tous deux obligatoires) : même
+ *                         serveur, tous deux obligatoires, et
+ *                         environnement facultatif) : même
  *                         principe que Composant vis-à-vis d'Instance —
  *                         relation one-to-many simple, propre à un seul
  *                         composant, jamais partagée. Supprimé en cascade
@@ -213,6 +214,12 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         allowNull: false,
       },
+      // Environnement du serveur (référentiel settings.Environment) —
+      // facultatif, les inventaires antérieurs n'en ont pas.
+      environmentId: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+      },
     },
     { tableName: 'inventaires' }
   );
@@ -290,6 +297,7 @@ module.exports = (sequelize, DataTypes) => {
 
   Inventaire.associate = (models) => {
     Inventaire.belongsTo(models.Composant, { foreignKey: 'composantId' });
+    Inventaire.belongsTo(models.Environment, { as: 'environment', foreignKey: 'environmentId' });
   };
 
   InstanceSupportLevel.associate = (models) => {

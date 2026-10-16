@@ -1,7 +1,7 @@
 const { Router } = require('express');
 
 const controller = require('./controller');
-const { idParamSchema, instanceParamSchema, ipSearchQuerySchema } = require('./validator');
+const { exportInstancesBodySchema, idParamSchema, instanceParamSchema, ipSearchQuerySchema } = require('./validator');
 const validate = require('../../middlewares/validate');
 const authGuard = require('../../middlewares/auth');
 
@@ -38,5 +38,9 @@ router.get(
 
 // Recherche d'instances par adresse IP (inventaire) : utilisateurs connectés.
 router.get('/search/ip', authGuard, validate(ipSearchQuerySchema, 'query'), controller.searchInstancesByIp);
+
+// Export Excel/PDF des instances affichées (composants et serveurs/IP
+// compris) : utilisateurs connectés.
+router.post('/instances/export', authGuard, validate(exportInstancesBodySchema, 'body'), controller.exportInstances);
 
 module.exports = router;

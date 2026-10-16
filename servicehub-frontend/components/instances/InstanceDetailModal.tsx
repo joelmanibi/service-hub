@@ -191,6 +191,9 @@ export default function InstanceDetailModal({ instance, services, onClose }: Ins
                           {composant.inventaires.map((inventaire) => (
                             <span className={styles.tag} key={inventaire.id}>
                               {inventaire.nomServeur} <span className="text-body-secondary">({inventaire.ip})</span>
+                              {inventaire.environmentName && (
+                                <span className="text-body-secondary"> · {inventaire.environmentName}</span>
+                              )}
                             </span>
                           ))}
                         </div>

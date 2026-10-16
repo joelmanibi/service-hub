@@ -25,8 +25,38 @@ const listPodInstances = asyncHandler(async (req, res) => {
   res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des instances du POD', result));
 });
 
+const listDeletedInstances = asyncHandler(async (req, res) => {
+  const instances = await integrationService.listDeletedInstances(req.query);
+  res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des instances supprimées', instances));
+});
+
+const listCountries = asyncHandler(async (req, res) => {
+  const countries = await integrationService.listCountries();
+  res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des pays', countries));
+});
+
+const listClients = asyncHandler(async (req, res) => {
+  const clients = await integrationService.listClients();
+  res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des clients', clients));
+});
+
+const listServices = asyncHandler(async (req, res) => {
+  const services = await integrationService.listServices();
+  res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des services', services));
+});
+
+const listEnvironments = asyncHandler(async (req, res) => {
+  const environments = await integrationService.listEnvironments();
+  res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des environnements', environments));
+});
+
 module.exports = {
   listInstances,
   getInstanceById,
   listPodInstances,
+  listDeletedInstances,
+  listCountries,
+  listClients,
+  listServices,
+  listEnvironments,
 };

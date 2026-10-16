@@ -1,4 +1,6 @@
 const publicService = require('./service');
+const exportService = require('./export');
+const logger = require('../../config/logger');
 const asyncHandler = require('../../shared/utils/asyncHandler');
 const ApiResponse = require('../../shared/utils/ApiResponse');
 const { HTTP_STATUS } = require('../../shared/constants');
@@ -46,7 +48,22 @@ const searchInstancesByIp = asyncHandler(async (req, res) => {
   res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Recherche par adresse IP', result));
 });
 
+// Fichier Excel ou PDF des instances exportées (utilisateurs connectés) ;
+// export journalisé (qui, combien, quel format).
+const exportInstances = asyncHandler(async (req, res) => {
+  const file = await exportService.exportInstances(req.body, req.user);
+  logger.info(`Export instances : ${req.user?.email ?? '?'} — ${file.count} instance(s) en ${req.body.format}`);
+
+  res.set({
+    'Content-Type': file.contentType,
+    'Content-Disposition': `attachment; filename="${file.filename}"`,
+    'Cache-Control': 'no-store',
+  });
+  res.status(HTTP_STATUS.OK).send(file.buffer);
+});
+
 module.exports = {
+  exportInstances,
   searchInstancesByIp,
   getServiceInstanceSensitive,
   listServices,

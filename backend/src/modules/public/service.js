@@ -261,7 +261,12 @@ async function getServiceInstanceSensitive(serviceId, instanceId) {
         attributes: ['id', 'name', 'description'],
         include: [
           { model: Platform, as: 'platform', attributes: ['id', 'name'] },
-          { model: Inventaire, as: 'inventaires', attributes: ['id', 'ip', 'nomServeur'] },
+          {
+            model: Inventaire,
+            as: 'inventaires',
+            attributes: ['id', 'ip', 'nomServeur'],
+            include: [{ model: Environment, as: 'environment', attributes: ['id', 'name'] }],
+          },
         ],
       },
       {
@@ -295,6 +300,7 @@ async function getServiceInstanceSensitive(serviceId, instanceId) {
         id: inventaire.id,
         ip: inventaire.ip,
         nomServeur: inventaire.nomServeur,
+        environment: toReference(inventaire.environment),
       })),
     })),
     supportLevels: instance.instanceSupportLevels.map((assignment) => ({

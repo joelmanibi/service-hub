@@ -130,6 +130,7 @@ export type PublicInventaire = {
   id: number;
   ip: string;
   nomServeur: string;
+  environment: PublicReferenceItem | null;
 };
 
 export type PublicInstanceComposant = {

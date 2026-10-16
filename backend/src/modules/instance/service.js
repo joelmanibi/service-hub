@@ -80,7 +80,7 @@ const COMPOSANTS_INCLUDE = {
   model: Composant,
   as: 'composants',
   include: [
-    { model: Inventaire, as: 'inventaires' },
+    { model: Inventaire, as: 'inventaires', include: [{ model: Environment, as: 'environment' }] },
     { model: Platform, as: 'platform' },
   ],
 };
@@ -229,6 +229,16 @@ async function assertEnvironmentsExist(environmentIds) {
   }
 }
 
+// Environnements référencés par les inventaires des composants (facultatifs).
+async function assertInventaireEnvironmentsExist(composants) {
+  const environmentIds = (composants ?? [])
+    .flatMap((composant) => composant.inventaires ?? [])
+    .map((inventaire) => inventaire.environmentId)
+    .filter(Boolean);
+
+  await assertEnvironmentsExist([...new Set(environmentIds)]);
+}
+
 async function assertHostingsExist(hostingIds) {
   if (!hostingIds || hostingIds.length === 0) {
     return;
@@ -360,6 +370,7 @@ async function create(data) {
   await assertEnvironmentsExist(data.environmentIds);
   await assertHostingsExist(data.hostingIds);
   await assertNetworksExist(data.networkIds);
+  await assertInventaireEnvironmentsExist(data.composants);
   await assertSupportLevelsExist(data.supportLevels);
 
   // `code` est requis et unique en base : on insère une valeur provisoire
@@ -427,6 +438,9 @@ async function update(id, data) {
   if (networkIds) {
     await assertNetworksExist(networkIds);
   }
+  if (composants) {
+    await assertInventaireEnvironmentsExist(composants);
+  }
   if (supportLevels) {
     await assertSupportLevelsExist(supportLevels);
   }
@@ -453,6 +467,15 @@ async function update(id, data) {
 
   if (supportLevels) {
     await syncSupportLevels(instance.id, supportLevels);
+  }
+
+  // Les relations ci-dessus vivent dans d'autres tables : sans ce
+  // marquage, une modification limitée aux composants/inventaires ne
+  // changerait pas `updatedAt`, et la synchronisation incrémentale des
+  // applications tierces (`updatedSince`, module integration) la raterait.
+  if (environmentIds || hostingIds || networkIds || composants || supportLevels) {
+    instance.changed('updatedAt', true);
+    await instance.save();
   }
 
   return getById(id);

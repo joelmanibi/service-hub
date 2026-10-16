@@ -19,10 +19,12 @@ const networkIdsSchema = Joi.array().items(Joi.number().integer().positive());
 // Inventaires : même principe que composants, un niveau plus bas (liste
 // envoyée telle quelle, remplace intégralement les inventaires existants
 // du composant côté service — cf. modules/instance/service.js).
+// `environmentId` référence le référentiel settings.Environment, facultatif.
 const inventairesSchema = Joi.array().items(
   Joi.object({
     ip: Joi.string().trim().max(45).required(),
     nomServeur: Joi.string().trim().max(150).required(),
+    environmentId: Joi.number().integer().positive().allow(null),
   })
 );
 

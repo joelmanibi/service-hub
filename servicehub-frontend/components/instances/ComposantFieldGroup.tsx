@@ -4,6 +4,7 @@ import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
 import { Controller, useFieldArray } from "react-hook-form";
 import type { InstanceFormValues } from "./InstanceFormModal";
 import type { Platform } from "@/services/hostings.service";
+import type { Environment } from "@/services/environments.service";
 import SearchableSelect from "@/components/common/SearchableSelect";
 
 type ComposantFieldGroupProps = {
@@ -12,6 +13,7 @@ type ComposantFieldGroupProps = {
   errors: FieldErrors<InstanceFormValues>;
   composantIndex: number;
   availablePlatforms: Platform[];
+  availableEnvironments: Environment[];
   onRemove: () => void;
 };
 
@@ -20,7 +22,9 @@ type ComposantFieldGroupProps = {
  * plateforme (`platformId`, facultatif — un composant tourne sur au plus
  * une plateforme, limitée à `availablePlatforms` : celles des
  * hébergements cochés pour l'instance, calculées par le parent
- * InstanceFormModal) et ses inventaires imbriqués (ip + nom de serveur).
+ * InstanceFormModal) et ses inventaires imbriqués (ip + nom de serveur +
+ * environnement facultatif, limité à `availableEnvironments` : ceux cochés
+ * pour l'instance).
  * Extrait de InstanceFormModal car un `useFieldArray` imbriqué
  * (`composants.${index}.inventaires`) doit être déclaré dans son propre
  * composant — react-hook-form ne permet pas de l'appeler dynamiquement
@@ -32,6 +36,7 @@ export default function ComposantFieldGroup({
   errors,
   composantIndex,
   availablePlatforms,
+  availableEnvironments,
   onRemove,
 }: ComposantFieldGroupProps) {
   const {
@@ -107,7 +112,7 @@ export default function ComposantFieldGroup({
           <button
             type="button"
             className="btn btn-sm btn-outline-secondary"
-            onClick={() => appendInventaire({ ip: "", nomServeur: "" })}
+            onClick={() => appendInventaire({ ip: "", nomServeur: "", environmentId: "" })}
           >
             <i className="bi bi-plus-lg me-1" aria-hidden="true" />
             Ajouter un inventaire
@@ -116,12 +121,18 @@ export default function ComposantFieldGroup({
 
         {inventaireFields.length === 0 && <p className="text-body-secondary small mb-0">Aucun inventaire.</p>}
 
+        {inventaireFields.length > 0 && availableEnvironments.length === 0 && (
+          <p className="text-body-secondary small mb-1">
+            Aucun environnement disponible — coche un environnement à l&apos;étape précédente pour en proposer.
+          </p>
+        )}
+
         {inventaireFields.map((field, inventaireIndex) => {
           const inventaireErrors = composantErrors?.inventaires?.[inventaireIndex];
 
           return (
             <div className="row g-2 align-items-start mb-2" key={field.id}>
-              <div className="col-12 col-sm-5">
+              <div className="col-12 col-sm-3">
                 <input
                   type="text"
                   placeholder="IP"
@@ -135,7 +146,7 @@ export default function ComposantFieldGroup({
                   </div>
                 )}
               </div>
-              <div className="col-12 col-sm-6">
+              <div className="col-12 col-sm-4">
                 <input
                   type="text"
                   placeholder="Nom du serveur"
@@ -148,6 +159,25 @@ export default function ComposantFieldGroup({
                     {inventaireErrors.nomServeur.message}
                   </div>
                 )}
+              </div>
+              <div className="col-12 col-sm-4">
+                <Controller
+                  name={`composants.${composantIndex}.inventaires.${inventaireIndex}.environmentId` as const}
+                  control={control}
+                  render={({ field }) => (
+                    <SearchableSelect
+                      ariaLabel={`Environnement de l'inventaire ${inventaireIndex + 1}`}
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      placeholder="Environnement (optionnel)"
+                      options={availableEnvironments.map((environment) => ({
+                        value: String(environment.id),
+                        label: environment.name,
+                      }))}
+                    />
+                  )}
+                />
               </div>
               <div className="col-12 col-sm-1 d-flex">
                 <button

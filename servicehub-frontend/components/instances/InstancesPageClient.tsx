@@ -210,6 +210,7 @@ export default function InstancesPageClient() {
       inventaires: (composant.inventaires ?? []).map((inventaire) => ({
         ip: inventaire.ip,
         nomServeur: inventaire.nomServeur,
+        environmentId: inventaire.environmentId ? Number(inventaire.environmentId) : null,
       })),
     })),
     supportLevels: (values.supportLevels ?? []).map((supportLevel) => ({

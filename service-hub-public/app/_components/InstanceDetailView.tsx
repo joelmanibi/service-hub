@@ -164,6 +164,9 @@ function ComposantList({ composants }: { composants: PublicInstanceComposant[] }
                     <th scope="col" className="small text-body-secondary fw-semibold">
                       Nom du serveur
                     </th>
+                    <th scope="col" className="small text-body-secondary fw-semibold">
+                      Environnement
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -171,6 +174,7 @@ function ComposantList({ composants }: { composants: PublicInstanceComposant[] }
                     <tr key={inventaire.id}>
                       <td className={`small ${styles.code}`}>{inventaire.ip}</td>
                       <td className="small">{inventaire.nomServeur}</td>
+                      <td className="small">{inventaire.environment?.name ?? <Empty>—</Empty>}</td>
                     </tr>
                   ))}
                 </tbody>
