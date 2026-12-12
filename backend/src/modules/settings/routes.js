@@ -9,6 +9,8 @@ const {
   updateClientSchema,
   createHostingSchema,
   updateHostingSchema,
+  createNamedSchema,
+  updateNamedSchema,
   listQuerySchema,
 } = require('./validator');
 const validate = require('../../middlewares/validate');
@@ -53,6 +55,11 @@ const router = Router();
 
 router.use(authGuard);
 
+router.use('/univers', buildReferenceRouter(controllers.univers, createNamedSchema, updateNamedSchema));
+router.use(
+  '/perimetres-exploitation',
+  buildReferenceRouter(controllers.perimetreExploitation, createNamedSchema, updateNamedSchema)
+);
 router.use('/countries', buildReferenceRouter(controllers.country));
 router.use('/type-clients', buildReferenceRouter(controllers.typeClient));
 router.use('/clients', buildReferenceRouter(controllers.client, createClientSchema, updateClientSchema));

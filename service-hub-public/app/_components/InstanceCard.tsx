@@ -1,79 +1,71 @@
 import Link from "next/link";
-import type { PublicInstance } from "@/lib/publicApi";
-import { MetaRow } from "./ServiceCard";
-import { getStatusDotVariant } from "./instanceStatus";
+import type { PublicInstance, PublicService } from "@/lib/publicApi";
+import CriticalityBadge from "./CriticalityBadge";
+import StatusLabel from "./StatusLabel";
 import styles from "./ServiceCard.module.scss";
 
 type InstanceCardProps = {
   instance: PublicInstance;
-  // Affiche le service de l'instance (page "Instances", tous services
-  // confondus) — redondant sur la page d'un service.
+  // Service de l'instance (criticité) — affiché sur la liste globale,
+  // redondant sur la page d'un service.
+  service?: PublicService;
   showService?: boolean;
 };
 
+function joinNames(items: { name: string }[]): string {
+  return items.length > 0 ? items.map((item) => item.name).join(", ") : "—";
+}
+
 /**
- * Carte d'instance (résumé anonymisé — cf. lib/publicApi.ts), dans le
- * même gabarit visuel que ServiceCard : icône + statut en en-tête, nom,
- * puis métadonnées (Pod, Pays, Environnement, Hébergement). Cliquable
- * (lien étiré sur le titre) vers la fiche détaillée de l'instance
- * (`/services/[id]/instances/[instanceId]`).
+ * Carte d'instance (résumé anonymisé) : statut, nom, service, pays, POD,
+ * environnements et hébergement. Cliquable vers la fiche de l'instance.
  */
-export default function InstanceCard({ instance, showService = false }: InstanceCardProps) {
+export default function InstanceCard({ instance, service, showService = false }: InstanceCardProps) {
   const href = instance.service ? `/services/${instance.service.id}/instances/${instance.id}` : null;
 
   return (
-    <div className={`card h-100 border-0 shadow-sm ${styles.card}`}>
-      <div className="card-body d-flex flex-column">
-        <div className="d-flex align-items-center gap-2 mb-3">
-          <span
-            aria-hidden="true"
-            className={`rounded-2 d-inline-flex align-items-center justify-content-center text-bg-dark ${styles.logo}`}
-          >
-            <i className="bi bi-hdd-network fs-5" aria-hidden="true" />
-          </span>
-
-          {instance.statutInstance && (
-            <span className="badge rounded-pill bg-body-tertiary text-body-secondary text-nowrap ms-auto d-inline-flex align-items-center gap-1">
-              <span
-                className={`rounded-circle bg-${getStatusDotVariant(instance.statutInstance.name)}`}
-                style={{ width: "0.5rem", height: "0.5rem", flex: "0 0 auto" }}
-                aria-hidden="true"
-              />
-              {instance.statutInstance.name}
-            </span>
-          )}
-        </div>
-
-        <h2 className={`fw-semibold mb-2 ${styles.cardTitle}`}>
-          {href ? (
-            <Link href={href} className="stretched-link text-reset text-decoration-none">
-              {instance.name}
-            </Link>
-          ) : (
-            instance.name
-          )}
-        </h2>
-
-        <hr className="my-2" />
-
-        <div className="d-flex flex-column gap-2 mb-2">
-          {showService && (
-            <MetaRow icon="bi-grid" label="Service" items={instance.service ? [instance.service] : []} />
-          )}
-          <MetaRow icon="bi-collection" label="Pod" items={instance.pod ? [instance.pod] : []} />
-          <MetaRow icon="bi-geo-alt" label="Pays" items={instance.country ? [instance.country] : []} />
-          <MetaRow icon="bi-layers" label="Environnement" items={instance.environments} />
-          <MetaRow icon="bi-server" label="Hébergement" items={instance.hostings} />
-          <MetaRow icon="bi-cpu" label="Plateforme" items={instance.platforms} />
-        </div>
-
-        <hr className="my-2" />
-
-        <span className="text-primary small fw-semibold d-inline-flex align-items-center gap-1 mt-auto align-self-end">
-          Voir la fiche
-          <i className="bi bi-arrow-right" aria-hidden="true" />
+    <article className={styles.card}>
+      <div className="d-flex align-items-center gap-2">
+        <span className="sh-icon-square" aria-hidden="true">
+          <i className="bi bi-hdd-network" />
         </span>
+        <StatusLabel status={instance.statutInstance?.name} className="small ms-auto" />
       </div>
-    </div>
+
+      <h2 className={styles.title}>
+        {href ? (
+          <Link href={href} className="stretched-link text-reset text-decoration-none">
+            {instance.name}
+          </Link>
+        ) : (
+          instance.name
+        )}
+      </h2>
+
+      <dl className="small mb-0 d-grid gap-1" style={{ gridTemplateColumns: "auto 1fr", columnGap: "0.75rem" }}>
+        {showService && (
+          <>
+            <dt className="fw-normal text-body-secondary">Service</dt>
+            <dd className="mb-0 fw-bold d-flex align-items-center gap-2 flex-wrap">
+              {instance.service?.name ?? "—"}
+              {service && <CriticalityBadge criticality={service.criticality} size="sm" />}
+            </dd>
+          </>
+        )}
+        <dt className="fw-normal text-body-secondary">Pays</dt>
+        <dd className="mb-0 fw-bold">{instance.country?.name ?? "—"}</dd>
+        <dt className="fw-normal text-body-secondary">POD</dt>
+        <dd className="mb-0 fw-bold">{instance.pod?.name ?? "—"}</dd>
+        <dt className="fw-normal text-body-secondary">Environnements</dt>
+        <dd className="mb-0 text-truncate">{joinNames(instance.environments)}</dd>
+        <dt className="fw-normal text-body-secondary">Hébergement</dt>
+        <dd className="mb-0 text-truncate">{joinNames(instance.hostings)}</dd>
+      </dl>
+
+      <div className={`d-flex align-items-center justify-content-between small ${styles.footer}`}>
+        <span className="fw-bold">Voir la fiche</span>
+        <i className="bi bi-arrow-right fs-5" aria-hidden="true" />
+      </div>
+    </article>
   );
 }

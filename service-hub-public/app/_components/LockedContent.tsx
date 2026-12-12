@@ -7,6 +7,8 @@ type LockedContentProps = {
   description: string;
   sessionExpired?: boolean;
   compact?: boolean;
+  // Lien compact posé sur un fond noir (bandeau de fiche).
+  onDark?: boolean;
 };
 
 /**
@@ -16,7 +18,12 @@ type LockedContentProps = {
  * Aucune donnée sensible n'est présente dans la page dans cet état — le
  * serveur ne la récupère qu'avec une session valide.
  */
-export default function LockedContent({ description, sessionExpired = false, compact = false }: LockedContentProps) {
+export default function LockedContent({
+  description,
+  sessionExpired = false,
+  compact = false,
+  onDark = false,
+}: LockedContentProps) {
   const { openLogin } = useSession();
 
   if (compact) {
@@ -24,6 +31,7 @@ export default function LockedContent({ description, sessionExpired = false, com
       <button
         type="button"
         className="btn btn-link btn-sm p-0 fw-semibold text-decoration-none d-inline-flex align-items-center gap-1"
+        style={onDark ? { color: "var(--sh-orange)" } : undefined}
         onClick={openLogin}
       >
         <i className="bi bi-lock" aria-hidden="true" />

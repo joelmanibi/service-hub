@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
-import Header from "../_components/Header";
 import CodeBlock from "./_components/CodeBlock";
 import CodeTabs, { type CodeSample } from "./_components/CodeTabs";
 import styles from "./Documentation.module.scss";
@@ -280,8 +279,7 @@ export default async function DocumentationPage() {
   const baseUrl = await resolveBaseUrl();
 
   return (
-    <div className="d-flex flex-column min-vh-100">
-      <Header />
+    <div className="d-flex flex-column flex-fill">
 
       <main className="flex-fill bg-body-tertiary py-4 px-3 px-lg-5">
         <div className={styles.layout}>

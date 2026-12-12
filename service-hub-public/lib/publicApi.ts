@@ -28,13 +28,19 @@ export type PublicReferenceItem = {
 // uniquement pour alimenter les filtres de la home page (cf.
 // backend/src/modules/public/service.js#withRelationalFilters) — jamais
 // le détail par instance (quelle instance appartient à quel client).
+// Criticité d'un service (ENUM backend services.criticality).
+export type ServiceCriticality = "HIGH" | "MEDIUM" | "LOW";
+
 export type PublicService = {
   id: number;
   code: string;
   name: string;
   description: string | null;
   logoUrl: string | null;
+  criticality: ServiceCriticality;
   serviceType: PublicServiceType | null;
+  univers: PublicReferenceItem | null;
+  perimetreExploitation: PublicReferenceItem | null;
   clients: PublicReferenceItem[];
   hostings: PublicReferenceItem[];
   platforms: PublicReferenceItem[];

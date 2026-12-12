@@ -290,7 +290,97 @@ function createHostingService() {
   };
 }
 
+/**
+ * Référentiels "nom + description" rattachés aux services (Univers,
+ * PerimetreExploitation) : pas de `code`, le CRUD générique ne
+ * s'applique donc pas tel quel (recherche et unicité portent sur
+ * `code`). Unicité sur le nom seul. Suppression bloquée tant que des
+ * services y sont rattachés (`serviceForeignKey`) — un service appartient
+ * toujours à un seul élément, il ne doit pas pointer vers un élément
+ * supprimé.
+ */
+function createServiceGroupingService(Model, entityLabel, serviceForeignKey) {
+  async function list({ page, limit, search }) {
+    const where = search
+      ? {
+          [Op.or]: [{ name: { [Op.like]: `%${search}%` } }, { description: { [Op.like]: `%${search}%` } }],
+        }
+      : {};
+
+    const { rows, count } = await Model.findAndCountAll({
+      where,
+      order: [['name', 'ASC']],
+      limit,
+      offset: (page - 1) * limit,
+    });
+
+    return {
+      items: rows,
+      total: count,
+      page,
+      limit,
+      totalPages: Math.ceil(count / limit) || 1,
+    };
+  }
+
+  async function getById(id) {
+    const item = await Model.findByPk(id);
+
+    if (!item) {
+      throw new ApiError(HTTP_STATUS.NOT_FOUND, `${entityLabel} introuvable`);
+    }
+
+    return item;
+  }
+
+  async function assertNameUnique(name, excludeId = null) {
+    const where = excludeId ? { name, id: { [Op.ne]: excludeId } } : { name };
+    const existing = await Model.findOne({ where });
+
+    if (existing) {
+      throw new ApiError(HTTP_STATUS.CONFLICT, `${entityLabel} : name déjà utilisé`);
+    }
+  }
+
+  async function create(data) {
+    await assertNameUnique(data.name);
+    return Model.create(data);
+  }
+
+  async function update(id, data) {
+    const item = await getById(id);
+
+    if (data.name && data.name !== item.name) {
+      await assertNameUnique(data.name, id);
+    }
+
+    return item.update(data);
+  }
+
+  async function remove(id) {
+    const item = await getById(id);
+    const serviceCount = await db.Service.count({ where: { [serviceForeignKey]: id } });
+
+    if (serviceCount > 0) {
+      throw new ApiError(
+        HTTP_STATUS.CONFLICT,
+        `Impossible de supprimer « ${item.name} » (${entityLabel}) : ${serviceCount} service(s) y sont encore rattachés`
+      );
+    }
+
+    await item.destroy(); // soft delete (paranoid: true côté modèle)
+  }
+
+  return { list, getById, create, update, remove };
+}
+
 module.exports = {
+  univers: createServiceGroupingService(db.Univers, 'Univers', 'universId'),
+  perimetreExploitation: createServiceGroupingService(
+    db.PerimetreExploitation,
+    "Périmètre d'exploitation",
+    'perimetreExploitationId'
+  ),
   country: createReferenceService(db.Country, 'Pays'),
   typeClient: createReferenceService(db.TypeClient, 'Type de client'),
   client: createClientService(),

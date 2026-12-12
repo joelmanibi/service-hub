@@ -3,6 +3,8 @@ const { Op } = require('sequelize');
 const {
   Service,
   ServiceType,
+  Univers,
+  PerimetreExploitation,
   Instance,
   StatutInstance,
   Environment,
@@ -91,7 +93,12 @@ function withRelationalFilters(service) {
     name: service.name,
     description: service.description,
     logoUrl: service.logoUrl,
+    criticality: service.criticality,
     serviceType: service.serviceType ? { id: service.serviceType.id, name: service.serviceType.name } : null,
+    univers: service.univers ? { id: service.univers.id, name: service.univers.name } : null,
+    perimetreExploitation: service.perimetreExploitation
+      ? { id: service.perimetreExploitation.id, name: service.perimetreExploitation.name }
+      : null,
     clients: clients.map((client) => ({ id: client.id, name: client.name })),
     hostings: hostings.map((hosting) => ({ id: hosting.id, name: hosting.name })),
     platforms: platforms.map((platform) => ({ id: platform.id, name: platform.name })),
@@ -100,8 +107,13 @@ function withRelationalFilters(service) {
 
 async function listServices() {
   const services = await Service.findAll({
-    attributes: ['id', 'code', 'name', 'description', 'logoUrl'],
-    include: [{ model: ServiceType, as: 'serviceType', attributes: ['id', 'name'] }, SERVICE_INSTANCES_INCLUDE],
+    attributes: ['id', 'code', 'name', 'description', 'logoUrl', 'criticality'],
+    include: [
+      { model: ServiceType, as: 'serviceType', attributes: ['id', 'name'] },
+      { model: Univers, as: 'univers', attributes: ['id', 'name'] },
+      { model: PerimetreExploitation, as: 'perimetreExploitation', attributes: ['id', 'name'] },
+      SERVICE_INSTANCES_INCLUDE,
+    ],
     order: [['name', 'ASC']],
   });
 
@@ -110,8 +122,12 @@ async function listServices() {
 
 async function getServiceById(id) {
   const service = await Service.findByPk(id, {
-    attributes: ['id', 'code', 'name', 'description', 'logoUrl'],
-    include: [{ model: ServiceType, as: 'serviceType', attributes: ['id', 'name'] }],
+    attributes: ['id', 'code', 'name', 'description', 'logoUrl', 'criticality'],
+    include: [
+      { model: ServiceType, as: 'serviceType', attributes: ['id', 'name'] },
+      { model: Univers, as: 'univers', attributes: ['id', 'name'] },
+      { model: PerimetreExploitation, as: 'perimetreExploitation', attributes: ['id', 'name'] },
+    ],
   });
 
   if (!service) {

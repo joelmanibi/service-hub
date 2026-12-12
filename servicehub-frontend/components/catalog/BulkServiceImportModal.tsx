@@ -7,7 +7,10 @@ import { parseExcel } from "@/lib/excel";
 import { createCatalogService } from "@/services/catalog.service";
 import type { ServiceType } from "@/services/serviceTypes.service";
 import type { CloudServiceModel } from "@/services/cloudServiceModels.service";
+import type { Univers } from "@/services/univers.service";
+import type { PerimetreExploitation } from "@/services/perimetresExploitation.service";
 import { getApiErrorMessage } from "@/lib/apiError";
+import { CRITICALITIES, isCriticality, type Criticality } from "@/lib/criticality";
 
 type ParsedRow = {
   rowNumber: number;
@@ -15,6 +18,12 @@ type ParsedRow = {
   description: string;
   serviceTypeLabel: string;
   serviceTypeId: number | null;
+  universLabel: string;
+  universId: number | null;
+  perimetreLabel: string;
+  perimetreExploitationId: number | null;
+  criticalityLabel: string;
+  criticality: Criticality | null;
   cloudServiceModelLabels: string[];
   cloudServiceModelIds: number[];
   error: string | null;
@@ -29,6 +38,8 @@ type RowResult = {
 
 type BulkServiceImportModalProps = {
   serviceTypes: ServiceType[];
+  universList: Univers[];
+  perimetres: PerimetreExploitation[];
   cloudServiceModels: CloudServiceModel[];
   onClose: () => void;
   onDone: (createdCount: number) => void;
@@ -39,13 +50,16 @@ const EXCEL_EXTENSIONS = [".xlsx", ".xls"];
 const HEADER_ALIASES = {
   name: ["nom", "name"],
   serviceType: ["type de service", "type", "servicetype", "service type"],
+  univers: ["univers", "universe"],
+  perimetre: ["périmètre d'exploitation", "perimetre d'exploitation", "périmètre", "perimetre", "perimetre exploitation"],
+  criticality: ["criticité", "criticite", "criticality"],
   cloudServiceModel: ["modèle cloud", "modele cloud", "modèle de service cloud", "cloud service model", "cloud model"],
   description: ["description"],
 };
 
 const TEMPLATE_CSV =
-  'nom,type de service,modèle cloud,description\r\n' +
-  'MAXIT,Business App,IAAS;PAAS,"Exemple de description, avec une virgule si besoin"\r\n';
+  'nom,univers,périmètre d\'exploitation,type de service,criticité,modèle cloud,description\r\n' +
+  'MAXIT,Mobile Money,Run Afrique,Business App,HIGH,IAAS;PAAS,"Exemple de description, avec une virgule si besoin"\r\n';
 
 function findColumnIndex(headerRow: string[], aliases: string[]): number {
   return headerRow.findIndex((cell) => aliases.includes(cell.trim().toLowerCase()));
@@ -67,6 +81,8 @@ function isExcelFile(file: File): boolean {
 function buildParsedRows(
   fileRows: string[][],
   serviceTypes: ServiceType[],
+  universList: Univers[],
+  perimetres: PerimetreExploitation[],
   cloudServiceModels: CloudServiceModel[]
 ): { rows: ParsedRow[]; formatError: string | null } {
   if (fileRows.length === 0) {
@@ -76,13 +92,17 @@ function buildParsedRows(
   const [header, ...dataRows] = fileRows;
   const nameIndex = findColumnIndex(header, HEADER_ALIASES.name);
   const typeIndex = findColumnIndex(header, HEADER_ALIASES.serviceType);
+  const criticalityIndex = findColumnIndex(header, HEADER_ALIASES.criticality);
+  const universIndex = findColumnIndex(header, HEADER_ALIASES.univers);
+  const perimetreIndex = findColumnIndex(header, HEADER_ALIASES.perimetre);
   const cloudModelIndex = findColumnIndex(header, HEADER_ALIASES.cloudServiceModel);
   const descriptionIndex = findColumnIndex(header, HEADER_ALIASES.description);
 
-  if (nameIndex === -1 || typeIndex === -1) {
+  if (nameIndex === -1 || universIndex === -1 || perimetreIndex === -1 || typeIndex === -1 || criticalityIndex === -1) {
     return {
       rows: [],
-      formatError: 'Colonnes attendues introuvables : "nom" et "type de service" sont obligatoires.',
+      formatError:
+        'Colonnes attendues introuvables : "nom", "univers", "périmètre d\'exploitation", "type de service" et "criticité" sont obligatoires.',
     };
   }
 
@@ -93,6 +113,17 @@ function buildParsedRows(
   const rows: ParsedRow[] = dataRows.map((cells, index) => {
     const name = cells[nameIndex]?.trim() ?? "";
     const serviceTypeLabel = cells[typeIndex]?.trim() ?? "";
+    const universLabel = cells[universIndex]?.trim() ?? "";
+    const matchedUnivers = universList.find(
+      (univers) => univers.name.trim().toLowerCase() === universLabel.toLowerCase()
+    );
+    const perimetreLabel = cells[perimetreIndex]?.trim() ?? "";
+    const matchedPerimetre = perimetres.find(
+      (perimetre) => perimetre.name.trim().toLowerCase() === perimetreLabel.toLowerCase()
+    );
+    const criticalityLabel = cells[criticalityIndex]?.trim() ?? "";
+    const normalizedCriticality = criticalityLabel.toUpperCase();
+    const criticality = isCriticality(normalizedCriticality) ? normalizedCriticality : null;
     const cloudServiceModelLabels =
       cloudModelIndex >= 0
         ? (cells[cloudModelIndex] ?? "")
@@ -117,10 +148,22 @@ function buildParsedRows(
     let error: string | null = null;
     if (!name) {
       error = "Nom manquant.";
+    } else if (!universLabel) {
+      error = "Univers manquant.";
+    } else if (!matchedUnivers) {
+      error = `Univers inconnu : "${universLabel}".`;
+    } else if (!perimetreLabel) {
+      error = "Périmètre d'exploitation manquant.";
+    } else if (!matchedPerimetre) {
+      error = `Périmètre d'exploitation inconnu : "${perimetreLabel}".`;
     } else if (!serviceTypeLabel) {
       error = "Type de service manquant.";
     } else if (!matchedType) {
       error = `Type de service inconnu : "${serviceTypeLabel}".`;
+    } else if (!criticalityLabel) {
+      error = "Criticité manquante.";
+    } else if (!criticality) {
+      error = `Criticité inconnue : "${criticalityLabel}" (attendu : ${CRITICALITIES.join(", ")}).`;
     } else if (unknownCloudModelLabels.length > 0) {
       error = `Modèle(s) de service cloud inconnu(s) : ${unknownCloudModelLabels.map((label) => `"${label}"`).join(", ")}.`;
     }
@@ -131,6 +174,12 @@ function buildParsedRows(
       description,
       serviceTypeLabel,
       serviceTypeId: matchedType?.id ?? null,
+      universLabel,
+      universId: matchedUnivers?.id ?? null,
+      perimetreLabel,
+      perimetreExploitationId: matchedPerimetre?.id ?? null,
+      criticalityLabel,
+      criticality,
       cloudServiceModelLabels,
       cloudServiceModelIds: matchedCloudModels
         .map((item) => item.model?.id)
@@ -157,6 +206,8 @@ function buildParsedRows(
  */
 export default function BulkServiceImportModal({
   serviceTypes,
+  universList,
+  perimetres,
   cloudServiceModels,
   onClose,
   onDone,
@@ -189,6 +240,8 @@ export default function BulkServiceImportModal({
     const { rows: parsedRows, formatError: parseError } = buildParsedRows(
       fileRows,
       serviceTypes,
+      universList,
+      perimetres,
       cloudServiceModels
     );
 
@@ -218,6 +271,9 @@ export default function BulkServiceImportModal({
         createCatalogService({
           name: row.name,
           serviceTypeId: row.serviceTypeId as number,
+          universId: row.universId as number,
+          perimetreExploitationId: row.perimetreExploitationId as number,
+          criticality: row.criticality as Criticality,
           description: row.description || undefined,
           cloudServiceModelIds: row.cloudServiceModelIds,
         })
@@ -321,9 +377,11 @@ export default function BulkServiceImportModal({
       ) : (
         <>
           <p className="text-body-secondary">
-            Le fichier (CSV ou Excel) doit contenir les colonnes <strong>nom</strong> et{" "}
-            <strong>type de service</strong> (le nom du type doit correspondre exactement à un type existant),
-            et facultativement <strong>modèle cloud</strong> (un ou plusieurs codes IAAS/PAAS/SAAS/FAAS/CAAS —
+            Le fichier (CSV ou Excel) doit contenir les colonnes <strong>nom</strong>,{" "}
+            <strong>univers</strong> (nom exact d&apos;un univers existant),{" "}
+            <strong>périmètre d&apos;exploitation</strong> (nom exact d&apos;un périmètre existant),{" "}
+            <strong>type de service</strong> (le nom du type doit correspondre exactement à un type existant)
+            et <strong>criticité</strong> ({CRITICALITIES.join(", ")}), et facultativement <strong>modèle cloud</strong> (un ou plusieurs codes IAAS/PAAS/SAAS/FAAS/CAAS —
             ou noms complets — séparés par <code>;</code>) et <strong>description</strong>.
           </p>
 
@@ -366,7 +424,10 @@ export default function BulkServiceImportModal({
                     <tr>
                       <th scope="col">Ligne</th>
                       <th scope="col">Nom</th>
+                      <th scope="col">Univers</th>
+                      <th scope="col">Périmètre</th>
                       <th scope="col">Type de service</th>
+                      <th scope="col">Criticité</th>
                       <th scope="col">Modèle cloud</th>
                       <th scope="col">Description</th>
                       <th scope="col">Statut</th>
@@ -377,7 +438,10 @@ export default function BulkServiceImportModal({
                       <tr key={row.rowNumber} className={row.error ? "table-danger" : undefined}>
                         <td>{row.rowNumber}</td>
                         <td>{row.name || "—"}</td>
+                        <td>{row.universLabel || "—"}</td>
+                        <td>{row.perimetreLabel || "—"}</td>
                         <td>{row.serviceTypeLabel || "—"}</td>
+                        <td>{row.criticalityLabel || "—"}</td>
                         <td>{row.cloudServiceModelLabels.length > 0 ? row.cloudServiceModelLabels.join(", ") : "—"}</td>
                         <td className="text-truncate" style={{ maxWidth: "10rem" }}>
                           {row.description || "—"}

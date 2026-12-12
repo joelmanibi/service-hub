@@ -41,6 +41,8 @@ function createReferenceController(service, entityLabel) {
 }
 
 module.exports = {
+  univers: createReferenceController(services.univers, 'Univers'),
+  perimetreExploitation: createReferenceController(services.perimetreExploitation, "Périmètre d'exploitation"),
   country: createReferenceController(services.country, 'Pays'),
   typeClient: createReferenceController(services.typeClient, 'Type de client'),
   client: createReferenceController(services.client, 'Client'),

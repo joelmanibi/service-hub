@@ -17,6 +17,8 @@
  * modules.
  */
 
+const { CRITICALITIES } = require('../../shared/constants');
+
 module.exports = (sequelize, DataTypes) => {
   const Category = sequelize.define(
     'Category',
@@ -63,6 +65,18 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         allowNull: false,
       },
+      // Univers d'appartenance (settings.Univers) — obligatoire côté API
+      // à la création, nullable en base pour les services antérieurs.
+      universId: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+      },
+      // Périmètre d'exploitation (settings.PerimetreExploitation) — même
+      // principe que universId.
+      perimetreExploitationId: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+      },
       description: {
         type: DataTypes.TEXT,
         allowNull: true,
@@ -70,6 +84,11 @@ module.exports = (sequelize, DataTypes) => {
       logoUrl: {
         type: DataTypes.STRING(255),
         allowNull: true,
+      },
+      criticality: {
+        type: DataTypes.ENUM(...CRITICALITIES),
+        allowNull: false,
+        defaultValue: 'MEDIUM',
       },
     },
     {
@@ -209,6 +228,11 @@ module.exports = (sequelize, DataTypes) => {
 
   Service.associate = (models) => {
     Service.belongsTo(models.ServiceType, { as: 'serviceType', foreignKey: 'serviceTypeId' });
+    Service.belongsTo(models.Univers, { as: 'univers', foreignKey: 'universId' });
+    Service.belongsTo(models.PerimetreExploitation, {
+      as: 'perimetreExploitation',
+      foreignKey: 'perimetreExploitationId',
+    });
     Service.hasMany(models.Instance, { as: 'instances', foreignKey: 'serviceId' });
     Service.hasMany(models.ServiceLevelAgreement, { as: 'slas', foreignKey: 'serviceId' });
     Service.hasMany(models.PricingPlan, { as: 'pricingPlans', foreignKey: 'serviceId' });

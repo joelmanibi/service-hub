@@ -1,0 +1,52 @@
+/* Panneau de filtres : fond gris, barre orange en tête. */
+.panel {
+  background-color: var(--sh-band);
+  border-top: 4px solid var(--sh-orange);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--sh-black);
+  color: #fff;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.activeBadge {
+  padding: 0.0625rem 0.5rem;
+  background-color: var(--sh-orange);
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.reset {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sh-orange);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.25rem;
+}
+
+.secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

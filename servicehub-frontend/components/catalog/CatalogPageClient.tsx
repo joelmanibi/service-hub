@@ -18,6 +18,11 @@ import {
   type CatalogService,
 } from "@/services/catalog.service";
 import { listServiceTypes, type ServiceType } from "@/services/serviceTypes.service";
+import { listUnivers, type Univers } from "@/services/univers.service";
+import {
+  listPerimetresExploitation,
+  type PerimetreExploitation,
+} from "@/services/perimetresExploitation.service";
 import { listCloudServiceModels, type CloudServiceModel } from "@/services/cloudServiceModels.service";
 import { listClients } from "@/services/clients.service";
 import type { ManagedClient } from "@/components/clients/clientTypes";
@@ -57,6 +62,8 @@ type ModalState =
 export default function CatalogPageClient() {
   const [services, setServices] = useState<CatalogService[]>([]);
   const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
+  const [universList, setUniversList] = useState<Univers[]>([]);
+  const [perimetres, setPerimetres] = useState<PerimetreExploitation[]>([]);
   const [cloudServiceModels, setCloudServiceModels] = useState<CloudServiceModel[]>([]);
   const [clients, setClients] = useState<ManagedClient[]>([]);
   const [hostings, setHostings] = useState<Hosting[]>([]);
@@ -78,7 +85,15 @@ export default function CatalogPageClient() {
     setSelectedIds(new Set());
 
     try {
-      const [servicesResult, serviceTypesResult, cloudServiceModelsResult, clientsResult, hostingsResult] = await Promise.all([
+      const [
+        servicesResult,
+        serviceTypesResult,
+        universResult,
+        perimetresResult,
+        cloudServiceModelsResult,
+        clientsResult,
+        hostingsResult,
+      ] = await Promise.all([
         listCatalogServices({
           page,
           limit: PAGE_SIZE,
@@ -88,6 +103,8 @@ export default function CatalogPageClient() {
           hostingId: filters.hostingId ? Number(filters.hostingId) : undefined,
         }),
         listServiceTypes({ limit: 100 }),
+        listUnivers({ limit: 100 }),
+        listPerimetresExploitation({ limit: 100 }),
         listCloudServiceModels({ limit: 100 }),
         listClients({ limit: 100 }),
         listHostings({ limit: 100 }),
@@ -96,6 +113,8 @@ export default function CatalogPageClient() {
       setTotalPages(servicesResult.totalPages);
       setTotal(servicesResult.total);
       setServiceTypes(serviceTypesResult.items);
+      setUniversList(universResult.items);
+      setPerimetres(perimetresResult.items);
       setCloudServiceModels(cloudServiceModelsResult.items);
       setClients(clientsResult.items);
       setHostings(hostingsResult.items);
@@ -156,6 +175,9 @@ export default function CatalogPageClient() {
     const created = await createCatalogService({
       name: values.name,
       serviceTypeId: Number(values.serviceTypeId),
+      universId: Number(values.universId),
+      perimetreExploitationId: Number(values.perimetreExploitationId),
+      criticality: values.criticality,
       description: values.description || undefined,
       cloudServiceModelIds: (values.cloudServiceModelIds ?? []).map(Number),
       logo: logo ?? undefined,
@@ -170,6 +192,9 @@ export default function CatalogPageClient() {
     const updated = await updateCatalogService(service.id, {
       name: values.name,
       serviceTypeId: Number(values.serviceTypeId),
+      universId: Number(values.universId),
+      perimetreExploitationId: Number(values.perimetreExploitationId),
+      criticality: values.criticality,
       description: values.description || undefined,
       cloudServiceModelIds: (values.cloudServiceModelIds ?? []).map(Number),
       logo: logo ?? undefined,
@@ -217,11 +242,14 @@ export default function CatalogPageClient() {
 
       downloadCsv(
         "services.csv",
-        ["Code", "Nom", "Type de service", "Modèle(s) cloud", "Description"],
+        ["Code", "Nom", "Univers", "Périmètre d'exploitation", "Type de service", "Criticité", "Modèle(s) cloud", "Description"],
         allServices.map((service) => [
           service.code,
           service.name,
+          service.univers?.name ?? "",
+          service.perimetreExploitation?.name ?? "",
           serviceTypeById.get(service.serviceTypeId) ?? "",
+          service.criticality,
           service.cloudServiceModels.map((model) => model.code).join("; "),
           service.description ?? "",
         ])
@@ -316,6 +344,8 @@ export default function CatalogPageClient() {
         <ServiceFormModal
           mode="create"
           serviceTypes={serviceTypes}
+          universList={universList}
+          perimetres={perimetres}
           cloudServiceModels={cloudServiceModels}
           onClose={closeModal}
           onSubmit={handleCreate}
@@ -327,6 +357,8 @@ export default function CatalogPageClient() {
           mode="edit"
           service={modal.service}
           serviceTypes={serviceTypes}
+          universList={universList}
+          perimetres={perimetres}
           cloudServiceModels={cloudServiceModels}
           onClose={closeModal}
           onSubmit={(values, logo) => handleEdit(values, modal.service, logo)}
@@ -336,6 +368,8 @@ export default function CatalogPageClient() {
       {modal?.type === "bulk-import" && (
         <BulkServiceImportModal
           serviceTypes={serviceTypes}
+          universList={universList}
+          perimetres={perimetres}
           cloudServiceModels={cloudServiceModels}
           onClose={closeModal}
           onDone={async (createdCount) => {

@@ -4,6 +4,8 @@ const {
   Instance,
   Service,
   ServiceType,
+  Univers,
+  PerimetreExploitation,
   Client,
   TypeClient,
   Country,
@@ -283,8 +285,12 @@ async function listClients() {
 
 async function listServices() {
   const services = await Service.findAll({
-    attributes: REF_ATTRIBUTES,
-    include: [{ model: ServiceType, as: 'serviceType', attributes: REF_ATTRIBUTES }],
+    attributes: [...REF_ATTRIBUTES, 'criticality'],
+    include: [
+      { model: ServiceType, as: 'serviceType', attributes: REF_ATTRIBUTES },
+      { model: Univers, as: 'univers', attributes: ['id', 'name'] },
+      { model: PerimetreExploitation, as: 'perimetreExploitation', attributes: ['id', 'name'] },
+    ],
     order: [['id', 'ASC']],
   });
 
@@ -292,6 +298,11 @@ async function listServices() {
     id: service.id,
     code: service.code,
     name: service.name,
+    criticality: service.criticality,
+    univers: service.univers ? { id: service.univers.id, name: service.univers.name } : null,
+    perimetreExploitation: service.perimetreExploitation
+      ? { id: service.perimetreExploitation.id, name: service.perimetreExploitation.name }
+      : null,
     serviceType: toRef(service.serviceType),
   }));
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Header from "../_components/Header";
 import LockedContent from "../_components/LockedContent";
 import RequestKeyForm from "./_components/RequestKeyForm";
 import RevealKey from "./_components/RevealKey";
@@ -161,8 +160,7 @@ export default async function MyApiKeysPage() {
   const isAuthenticated = Boolean(session) && !sessionExpired;
 
   return (
-    <div className="d-flex flex-column min-vh-100">
-      <Header />
+    <div className="d-flex flex-column flex-fill">
 
       <main className="flex-fill bg-body-tertiary py-4 px-3 px-lg-5">
         <div className="mx-auto" style={{ maxWidth: "960px" }}>

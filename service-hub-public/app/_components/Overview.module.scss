@@ -1,0 +1,120 @@
+.hero {
+  background-color: var(--sh-black);
+  color: #fff;
+}
+
+.heroTitle {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 54rem;
+}
+
+.heroAccent {
+  color: var(--sh-orange);
+}
+
+.searchForm {
+  display: flex;
+  max-width: 44rem;
+  background-color: #fff;
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 3.5rem;
+    padding: 0 1rem;
+    border: 0;
+    /* Toujours noir sur blanc, y compris en thème sombre. */
+    background-color: #fff;
+    color: #000;
+    font-size: 1.0625rem;
+  }
+
+  button {
+    min-height: 3.5rem;
+    padding: 0 1.5rem;
+    border: 0;
+    background-color: var(--sh-orange);
+    color: #000;
+    font-weight: 700;
+  }
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background-color: #333;
+  border: 1px solid #333;
+
+  > div {
+    padding: 1.25rem 1.5rem;
+    background-color: var(--sh-black);
+  }
+}
+
+.kpiValue {
+  display: block;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sh-orange);
+}
+
+.kpiLabel {
+  display: block;
+  margin-top: 0.5rem;
+  color: #ddd;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.typesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tileLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--sh-line);
+  background-color: var(--sh-surface);
+  color: var(--sh-ink);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--sh-ink);
+    color: var(--sh-ink);
+  }
+}
+
+.bigNumber {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sh-orange-text);
+}
+
+/* Barre empilée de répartition des criticités : segments séparés par un
+   filet blanc de 2px, valeurs écrites dans la légende. */
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 1rem;
+  background-color: var(--sh-surface);
+}
+
+.stackEmpty {
+  height: 1rem;
+  background-color: var(--sh-chip);
+}

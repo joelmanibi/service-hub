@@ -5,13 +5,16 @@ import type {
   PublicInstanceDetail,
   PublicInstanceSupportLevel,
   PublicReferenceItem,
+  PublicService,
   SensitiveResult,
 } from "@/lib/publicApi";
 import { API_ORIGIN } from "@/lib/publicApi";
-import Header from "./Header";
+import DarkHero from "./DarkHero";
+import CriticalityBadge from "./CriticalityBadge";
+import PerimetreTag from "./PerimetreTag";
 import LockedContent from "./LockedContent";
 import EscalationMatrix from "./EscalationMatrix";
-import { getStatusDotVariant } from "./instanceStatus";
+import { statusColor } from "./serviceMeta";
 import styles from "./InstanceDetailView.module.scss";
 
 type InstanceDetailViewProps = {
@@ -19,6 +22,8 @@ type InstanceDetailViewProps = {
   // null : visiteur non connecté. Sinon, résultat de la lecture des
   // informations sensibles avec la session courante.
   sensitive: SensitiveResult | null;
+  // Service complet (criticité, périmètre) — null s'il n'a pas pu être lu.
+  serviceInfo: PublicService | null;
 };
 
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
@@ -40,46 +45,16 @@ type SectionCardProps = {
 
 function SectionCard({ icon, title, count, children }: SectionCardProps) {
   return (
-    <section className="card border-0 shadow-sm">
-      <div className="card-body p-4">
-        <div className="d-flex align-items-center gap-2 mb-3">
-          <span className={`rounded-2 d-inline-flex align-items-center justify-content-center ${styles.sectionIcon}`}>
-            <i className={`bi ${icon}`} aria-hidden="true" />
-          </span>
-          <h2 className={`fw-semibold mb-0 ${styles.sectionTitle}`}>{title}</h2>
-          {count !== undefined && (
-            <span className="badge rounded-pill bg-body-tertiary text-body-secondary">{count}</span>
-          )}
-        </div>
-        {children}
-      </div>
-    </section>
-  );
-}
-
-type FactProps = {
-  icon: string;
-  label: string;
-  value: ReactNode;
-  media?: ReactNode;
-};
-
-function Fact({ icon, label, value, media }: FactProps) {
-  return (
-    <div className={`d-flex align-items-center gap-3 ${styles.fact}`}>
-      {media ?? (
-        <span
-          className={`rounded-2 d-inline-flex align-items-center justify-content-center text-body-secondary ${styles.factIcon}`}
-          aria-hidden="true"
-        >
+    <section className="sh-tile p-4">
+      <div className="d-flex align-items-center gap-3 mb-3">
+        <span className="sh-icon-square" aria-hidden="true">
           <i className={`bi ${icon}`} />
         </span>
-      )}
-      <div style={{ minWidth: 0 }}>
-        <div className={`text-uppercase fw-semibold text-body-secondary ${styles.factLabel}`}>{label}</div>
-        <div className="fw-semibold text-truncate">{value}</div>
+        <h2 className={`fw-bold mb-0 ${styles.sectionTitle}`}>{title}</h2>
+        {count !== undefined && <span className="badge text-bg-dark">{count}</span>}
       </div>
-    </div>
+      {children}
+    </section>
   );
 }
 
@@ -239,8 +214,10 @@ function SensitiveUnavailable() {
  * affichés qu'à un utilisateur connecté (`sensitive`) ; sinon, ces
  * sections sont verrouillées et invitent à se connecter.
  */
-export default function InstanceDetailView({ instance, sensitive }: InstanceDetailViewProps) {
+export default function InstanceDetailView({ instance, sensitive, serviceInfo }: InstanceDetailViewProps) {
   const { service } = instance;
+  const criticality = serviceInfo?.criticality ?? null;
+  const perimetre = serviceInfo?.perimetreExploitation ?? null;
   const data = sensitive?.status === "ok" ? sensitive.data : null;
   const isLocked = !sensitive || sensitive.status === "unauthorized";
   const sessionExpired = sensitive?.status === "unauthorized";
@@ -254,103 +231,52 @@ export default function InstanceDetailView({ instance, sensitive }: InstanceDeta
   const serviceLogoSrc = service.logoUrl ? `${API_ORIGIN}${service.logoUrl}` : null;
   const architectureSrc = instance.architectureImageUrl ? `${API_ORIGIN}${instance.architectureImageUrl}` : null;
 
+  const statusName = instance.statutInstance?.name ?? null;
+
   return (
-    <div className="d-flex flex-column min-vh-100">
-      <Header />
-
-      <main className="flex-fill bg-body-tertiary py-4 px-3 px-lg-5">
-        <nav aria-label="Fil d'Ariane" className="mb-3">
-          <ol className={`breadcrumb mb-0 ${styles.breadcrumb}`}>
-            <li className="breadcrumb-item">
-              <Link href="/">Catalogue</Link>
-            </li>
-            <li className="breadcrumb-item">
-              <Link href={serviceHref}>{service.name}</Link>
-            </li>
-            <li className="breadcrumb-item active text-truncate" aria-current="page">
-              {instance.name}
-            </li>
-          </ol>
-        </nav>
-
-        <section className="card border-0 shadow-sm mb-4">
-          <div className="card-body p-4">
-            <div className="d-flex flex-column flex-md-row align-items-md-center gap-3 mb-4">
+    <main className="flex-fill">
+      <DarkHero
+        breadcrumb={[
+          { label: "Instances", href: "/instances" },
+          { label: service.name, href: serviceHref },
+          { label: instance.country?.name ?? instance.name },
+        ]}
+        labels={
+          <>
+            {criticality && <CriticalityBadge criticality={criticality} withPrefix />}
+            <PerimetreTag perimetre={perimetre} full />
+            <span className={`sh-label ${styles.code}`} style={{ border: "1px solid #fff" }}>
+              {instance.code}
+            </span>
+          </>
+        }
+        title={instance.name}
+        logoSrc={serviceLogoSrc}
+        aside={
+          statusName && (
+            <div className="d-flex align-items-center gap-2 px-3 py-2" style={{ border: `2px solid ${statusColor(statusName)}` }}>
               <span
-                className={`rounded-3 d-inline-flex align-items-center justify-content-center text-bg-dark ${styles.heroIcon}`}
+                className="sh-status-dot"
+                style={{ width: "0.875rem", height: "0.875rem", backgroundColor: statusColor(statusName) }}
                 aria-hidden="true"
-              >
-                <i className="bi bi-hdd-network" />
-              </span>
-
-              <div className="flex-fill" style={{ minWidth: 0 }}>
-                <h1 className={`fw-semibold mb-2 ${styles.heroTitle}`}>{instance.name}</h1>
-                <div className="d-flex flex-wrap align-items-center gap-2">
-                  <span className={`badge bg-body-tertiary text-body-secondary border ${styles.code}`}>
-                    {instance.code}
-                  </span>
-                  {instance.statutInstance && (
-                    <span className="badge rounded-pill bg-body-tertiary text-body d-inline-flex align-items-center gap-2 border">
-                      <span
-                        className={`rounded-circle bg-${getStatusDotVariant(instance.statutInstance.name)}`}
-                        style={{ width: "0.5rem", height: "0.5rem" }}
-                        aria-hidden="true"
-                      />
-                      {instance.statutInstance.name}
-                    </span>
-                  )}
-                  {service.serviceType && (
-                    <span className="badge rounded-pill bg-body-tertiary text-body-secondary">
-                      {service.serviceType.name}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <Link
-                href={serviceHref}
-                className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2 align-self-start align-self-md-center"
-              >
-                <i className="bi bi-arrow-left" aria-hidden="true" />
-                Toutes les instances
-              </Link>
-            </div>
-
-            <div className={styles.factsGrid}>
-              <Fact
-                icon="bi-grid"
-                label="Service"
-                value={
-                  <Link href={serviceHref} className="text-reset">
-                    {service.name}
-                  </Link>
-                }
-                media={
-                  serviceLogoSrc ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- logo externe servi par le backend, hors domaines statiques connus de next/image
-                    <img src={serviceLogoSrc} alt="" className={`rounded-2 ${styles.serviceLogo}`} />
-                  ) : undefined
-                }
               />
-              <Fact
-                icon="bi-building"
-                label="Client"
-                value={
-                  data ? (
-                    (data.client?.name ?? <Empty />)
-                  ) : isLocked ? (
-                    <LockedContent description="" compact />
-                  ) : (
-                    <Empty>Indisponible</Empty>
-                  )
-                }
-              />
-              <Fact icon="bi-geo-alt" label="Pays" value={instance.country?.name ?? <Empty />} />
-              <Fact icon="bi-collection" label="Pod" value={instance.pod?.name ?? <Empty />} />
+              <span className="fs-5 fw-bold">{statusName}</span>
             </div>
-          </div>
-        </section>
+          )
+        }
+        facts={[
+          { label: "Service", value: <Link href={serviceHref}>{service.name}</Link> },
+          { label: "Pays", value: instance.country?.name ?? "—" },
+          { label: "POD", value: instance.pod?.name ?? "—" },
+          {
+            label: "Client",
+            value: data ? (data.client?.name ?? "—") : isLocked ? <LockedContent description="" compact onDark /> : "Indisponible",
+          },
+          ...(service.serviceType ? [{ label: "Type", value: service.serviceType.name }] : []),
+        ]}
+      />
 
+      <div className="sh-container py-4 py-lg-5">
         <div className={styles.layout}>
           <div className="d-flex flex-column gap-4" style={{ minWidth: 0 }}>
             <SectionCard icon="bi-diagram-3" title="Déploiement">
@@ -456,7 +382,7 @@ export default function InstanceDetailView({ instance, sensitive }: InstanceDeta
             )}
           </SectionCard>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

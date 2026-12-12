@@ -16,6 +16,9 @@ node_modules/
 # Next.js (servicehub-frontend/, service-hub-public/)
 .next/
 out/
+/asset
+/imports
+/backups
 build/
 *.tsbuildinfo
 next-env.d.ts

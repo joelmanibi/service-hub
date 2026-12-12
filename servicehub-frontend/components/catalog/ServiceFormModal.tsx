@@ -8,8 +8,11 @@ import ModalShell from "@/components/users/ModalShell";
 import { getServiceLogoUrl, type CatalogService } from "@/services/catalog.service";
 import type { ServiceType } from "@/services/serviceTypes.service";
 import type { CloudServiceModel } from "@/services/cloudServiceModels.service";
+import type { Univers } from "@/services/univers.service";
+import type { PerimetreExploitation } from "@/services/perimetresExploitation.service";
 import { getApiErrorMessage } from "@/lib/apiError";
 import SearchableSelect from "@/components/common/SearchableSelect";
+import { CRITICALITIES } from "@/lib/criticality";
 
 const MAX_LOGO_SIZE = 5 * 1024 * 1024;
 const ACCEPTED_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
@@ -21,6 +24,9 @@ const ACCEPTED_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif
 const serviceFormSchema = z.object({
   name: z.string().trim().min(1, "Le nom est requis.").max(150),
   serviceTypeId: z.string().min(1, "Le type de service est requis."),
+  universId: z.string().min(1, "L'univers est requis."),
+  perimetreExploitationId: z.string().min(1, "Le périmètre d'exploitation est requis."),
+  criticality: z.enum(CRITICALITIES, { message: "La criticité est requise." }),
   description: z.string().trim().optional().or(z.literal("")),
   cloudServiceModelIds: z.array(z.string()).optional(),
 });
@@ -31,6 +37,8 @@ type ServiceFormModalProps = {
   mode: "create" | "edit";
   service?: CatalogService;
   serviceTypes: ServiceType[];
+  universList: Univers[];
+  perimetres: PerimetreExploitation[];
   cloudServiceModels: CloudServiceModel[];
   onClose: () => void;
   onSubmit: (values: ServiceFormValues, logo: File | null) => Promise<void>;
@@ -55,6 +63,8 @@ export default function ServiceFormModal({
   mode,
   service,
   serviceTypes,
+  universList,
+  perimetres,
   cloudServiceModels,
   onClose,
   onSubmit,
@@ -76,6 +86,9 @@ export default function ServiceFormModal({
     defaultValues: {
       name: service?.name ?? "",
       serviceTypeId: service ? String(service.serviceTypeId) : "",
+      universId: service?.universId ? String(service.universId) : "",
+      perimetreExploitationId: service?.perimetreExploitationId ? String(service.perimetreExploitationId) : "",
+      criticality: service?.criticality,
       description: service?.description ?? "",
       cloudServiceModelIds: service?.cloudServiceModels.map((item) => String(item.id)) ?? [],
     },
@@ -211,6 +224,91 @@ export default function ServiceFormModal({
             {errors.serviceTypeId && (
               <div className="invalid-feedback d-block" role="alert">
                 {errors.serviceTypeId.message}
+              </div>
+            )}
+          </div>
+
+          <div className="col-12">
+            <label htmlFor="universId" className="form-label">
+              Univers
+            </label>
+            <Controller
+              name="universId"
+              control={control}
+              render={({ field }) => (
+                <SearchableSelect
+                  id="universId"
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  isInvalid={!!errors.universId}
+                  placeholder="Sélectionner..."
+                  options={universList.map((univers) => ({
+                    value: String(univers.id),
+                    label: univers.name,
+                  }))}
+                />
+              )}
+            />
+            {errors.universId && (
+              <div className="invalid-feedback d-block" role="alert">
+                {errors.universId.message}
+              </div>
+            )}
+          </div>
+
+          <div className="col-12">
+            <label htmlFor="perimetreExploitationId" className="form-label">
+              Périmètre d&apos;exploitation
+            </label>
+            <Controller
+              name="perimetreExploitationId"
+              control={control}
+              render={({ field }) => (
+                <SearchableSelect
+                  id="perimetreExploitationId"
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  isInvalid={!!errors.perimetreExploitationId}
+                  placeholder="Sélectionner..."
+                  options={perimetres.map((perimetre) => ({
+                    value: String(perimetre.id),
+                    label: perimetre.name,
+                  }))}
+                />
+              )}
+            />
+            {errors.perimetreExploitationId && (
+              <div className="invalid-feedback d-block" role="alert">
+                {errors.perimetreExploitationId.message}
+              </div>
+            )}
+          </div>
+
+          <div className="col-12">
+            <label htmlFor="criticality" className="form-label">
+              Criticité
+            </label>
+            <select
+              id="criticality"
+              className={`form-select${errors.criticality ? " is-invalid" : ""}`}
+              aria-invalid={errors.criticality ? "true" : "false"}
+              defaultValue=""
+              {...register("criticality")}
+            >
+              <option value="" disabled>
+                Sélectionner...
+              </option>
+              {CRITICALITIES.map((criticality) => (
+                <option key={criticality} value={criticality}>
+                  {criticality}
+                </option>
+              ))}
+            </select>
+            {errors.criticality && (
+              <div className="invalid-feedback" role="alert">
+                {errors.criticality.message}
               </div>
             )}
           </div>

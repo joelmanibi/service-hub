@@ -68,6 +68,18 @@ const updateHostingSchema = Joi.object({
   platforms: Joi.array().items(platformSchema),
 }).min(1);
 
+// Univers / Périmètre d'exploitation : uniquement nom + description (pas
+// de `code`).
+const createNamedSchema = Joi.object({
+  name: Joi.string().trim().max(150).required(),
+  description: Joi.string().trim().max(255).allow('', null),
+});
+
+const updateNamedSchema = Joi.object({
+  name: Joi.string().trim().max(150),
+  description: Joi.string().trim().max(255).allow('', null),
+}).min(1);
+
 const listQuerySchema = Joi.object({
   page: Joi.number().integer().min(1).default(1),
   limit: Joi.number().integer().min(1).max(100).default(10),
@@ -75,6 +87,8 @@ const listQuerySchema = Joi.object({
 });
 
 module.exports = {
+  createNamedSchema,
+  updateNamedSchema,
   idParamSchema,
   createSchema,
   updateSchema,

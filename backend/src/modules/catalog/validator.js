@@ -1,5 +1,7 @@
 const Joi = require('joi');
 
+const { CRITICALITIES } = require('../../shared/constants');
+
 /**
  * Schémas de validation du module Catalog.
  * Responsabilité : valider les payloads entrants pour la gestion des
@@ -20,6 +22,9 @@ const idParamSchema = Joi.object({
 const createServiceSchema = Joi.object({
   name: Joi.string().trim().max(150).required(),
   serviceTypeId: Joi.number().integer().positive().required(),
+  universId: Joi.number().integer().positive().required(),
+  perimetreExploitationId: Joi.number().integer().positive().required(),
+  criticality: Joi.string().valid(...CRITICALITIES).required(),
   description: Joi.string().trim().allow('', null),
   cloudServiceModelIds: Joi.array().items(Joi.number().integer().positive()).single(),
 });
@@ -27,6 +32,9 @@ const createServiceSchema = Joi.object({
 const updateServiceSchema = Joi.object({
   name: Joi.string().trim().max(150),
   serviceTypeId: Joi.number().integer().positive(),
+  universId: Joi.number().integer().positive(),
+  perimetreExploitationId: Joi.number().integer().positive(),
+  criticality: Joi.string().valid(...CRITICALITIES),
   description: Joi.string().trim().allow('', null),
   cloudServiceModelIds: Joi.array().items(Joi.number().integer().positive()).single(),
 }).min(1);
@@ -47,6 +55,9 @@ const listServicesQuerySchema = Joi.object({
   clientId: Joi.number().integer().positive(),
   platformId: Joi.number().integer().positive(),
   hostingId: Joi.number().integer().positive(),
+  universId: Joi.number().integer().positive(),
+  perimetreExploitationId: Joi.number().integer().positive(),
+  criticality: Joi.string().valid(...CRITICALITIES),
 });
 
 module.exports = {

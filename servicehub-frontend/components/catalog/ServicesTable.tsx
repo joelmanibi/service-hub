@@ -1,5 +1,6 @@
 import { getServiceLogoUrl, type CatalogService } from "@/services/catalog.service";
 import type { ServiceType } from "@/services/serviceTypes.service";
+import CriticalityBadge from "./CriticalityBadge";
 
 type ServicesTableProps = {
   services: CatalogService[];
@@ -50,7 +51,12 @@ export default function ServicesTable({
               <th scope="col" aria-label="Logo" />
               <th scope="col">Code</th>
               <th scope="col">Nom</th>
+              <th scope="col">Univers</th>
+              <th scope="col" className="d-none d-lg-table-cell">
+                Périmètre d&apos;exploitation
+              </th>
               <th scope="col">Type de service</th>
+              <th scope="col">Criticité</th>
               <th scope="col" className="d-none d-lg-table-cell">
                 Modèle cloud
               </th>
@@ -94,7 +100,12 @@ export default function ServicesTable({
                 </td>
                 <td>{service.code}</td>
                 <td className="fw-semibold">{service.name}</td>
+                <td>{service.univers?.name ?? "—"}</td>
+                <td className="d-none d-lg-table-cell">{service.perimetreExploitation?.name ?? "—"}</td>
                 <td>{serviceTypeById.get(service.serviceTypeId) ?? "—"}</td>
+                <td>
+                  <CriticalityBadge criticality={service.criticality} />
+                </td>
                 <td className="d-none d-lg-table-cell">
                   {service.cloudServiceModels.length > 0 ? (
                     <div className="d-flex flex-wrap gap-1">
@@ -134,7 +145,7 @@ export default function ServicesTable({
 
             {services.length === 0 && (
               <tr>
-                <td colSpan={8} className="text-center text-body-secondary py-4">
+                <td colSpan={11} className="text-center text-body-secondary py-4">
                   Aucun service.
                 </td>
               </tr>

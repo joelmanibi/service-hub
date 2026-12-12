@@ -1,12 +1,8 @@
 import { notFound } from "next/navigation";
 import { getPublicService, getPublicServiceInstances } from "@/lib/publicApi";
-import InstanceCatalogView from "../../_components/InstanceCatalogView";
+import ServiceDetailView from "../../_components/ServiceDetailView";
 
-type ServiceDetailPageProps = {
-  params: Promise<{ id: string }>;
-};
-
-export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
+export default async function ServiceDetailPage({ params }: PageProps<"/services/[id]">) {
   const { id } = await params;
   const service = await getPublicService(id);
 
@@ -23,5 +19,5 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     loadError = true;
   }
 
-  return <InstanceCatalogView service={service} instances={instances} loadError={loadError} />;
+  return <ServiceDetailView service={service} instances={instances} loadError={loadError} />;
 }

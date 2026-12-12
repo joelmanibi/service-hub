@@ -125,7 +125,63 @@ module.exports = (sequelize, DataTypes) => {
     { tableName: 'platforms' }
   );
 
+  // Univers : regroupement de services (un univers possède un ou
+  // plusieurs services, un service appartient à un seul univers — cf.
+  // catalog/model.js, Service.universId). Uniquement nom + description,
+  // pas de `code` : défini explicitement, hors de la boucle
+  // REFERENCE_TABLES (dont la forme générique impose un code).
+  models.Univers = sequelize.define(
+    'Univers',
+    {
+      name: {
+        type: DataTypes.STRING(150),
+        allowNull: false,
+      },
+      description: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+    },
+    {
+      tableName: 'univers',
+      paranoid: true,
+    }
+  );
+
+  // PerimetreExploitation : périmètre d'exploitation d'un ensemble de
+  // services (un périmètre possède un ou plusieurs services, un service
+  // appartient à un seul périmètre — cf. catalog/model.js,
+  // Service.perimetreExploitationId). Même forme que Univers.
+  models.PerimetreExploitation = sequelize.define(
+    'PerimetreExploitation',
+    {
+      name: {
+        type: DataTypes.STRING(150),
+        allowNull: false,
+      },
+      description: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+    },
+    {
+      tableName: 'perimetres_exploitation',
+      paranoid: true,
+    }
+  );
+
   // --- Associations ---
+
+  models.PerimetreExploitation.associate = (allModels) => {
+    models.PerimetreExploitation.hasMany(allModels.Service, {
+      as: 'services',
+      foreignKey: 'perimetreExploitationId',
+    });
+  };
+
+  models.Univers.associate = (allModels) => {
+    models.Univers.hasMany(allModels.Service, { as: 'services', foreignKey: 'universId' });
+  };
 
   models.TypeClient.associate = (allModels) => {
     models.TypeClient.hasMany(allModels.Client, { as: 'clients', foreignKey: 'typeClientId' });

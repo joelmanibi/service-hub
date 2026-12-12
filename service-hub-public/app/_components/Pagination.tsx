@@ -18,7 +18,7 @@ export default function Pagination({ page, totalPages, onPageChange }: Paginatio
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
-    <nav aria-label="Pagination du catalogue" className="d-flex justify-content-center mt-4">
+    <nav aria-label="Pagination" className="d-flex justify-content-center mt-4">
       <ul className="pagination mb-0">
         <li className={`page-item ${page === 1 ? "disabled" : ""}`}>
           <button
@@ -28,7 +28,7 @@ export default function Pagination({ page, totalPages, onPageChange }: Paginatio
             disabled={page === 1}
             aria-label="Page précédente"
           >
-            <i className="bi bi-chevron-left" aria-hidden="true" />
+            <span className="visually-hidden">Page précédente</span>
           </button>
         </li>
 
@@ -52,7 +52,7 @@ export default function Pagination({ page, totalPages, onPageChange }: Paginatio
             disabled={page === totalPages}
             aria-label="Page suivante"
           >
-            <i className="bi bi-chevron-right" aria-hidden="true" />
+            <span className="visually-hidden">Page suivante</span>
           </button>
         </li>
       </ul>

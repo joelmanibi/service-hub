@@ -1,4 +1,5 @@
 import apiClient, { API_ORIGIN } from "@/lib/axios";
+import type { Criticality } from "@/lib/criticality";
 
 /**
  * Service Catalogue (entité `Service`, module catalog côté backend —
@@ -26,11 +27,25 @@ export interface CatalogServiceCloudServiceModel {
   code: string;
 }
 
+// Référence (id + nom) incluse par le backend : univers, périmètre d'exploitation.
+export interface CatalogServiceUnivers {
+  id: number;
+  name: string;
+}
+
 export interface CatalogService {
   id: number;
   code: string;
   name: string;
   serviceTypeId: number;
+  // Nullable : services créés avant l'introduction des univers, pas
+  // encore rattachés (obligatoire à la création côté backend).
+  universId: number | null;
+  univers: CatalogServiceUnivers | null;
+  // Même principe que universId/univers.
+  perimetreExploitationId: number | null;
+  perimetreExploitation: CatalogServiceUnivers | null;
+  criticality: Criticality;
   description: string | null;
   logoUrl: string | null;
   cloudServiceModels: CatalogServiceCloudServiceModel[];
@@ -61,11 +76,17 @@ export interface ListCatalogServicesParams {
   clientId?: number;
   platformId?: number;
   hostingId?: number;
+  criticality?: Criticality;
+  universId?: number;
+  perimetreExploitationId?: number;
 }
 
 export interface CatalogServicePayload {
   name: string;
   serviceTypeId: number;
+  universId: number;
+  perimetreExploitationId: number;
+  criticality: Criticality;
   description?: string;
   cloudServiceModelIds?: number[];
   logo?: File;
@@ -75,6 +96,9 @@ function toFormData(payload: CatalogServicePayload): FormData {
   const formData = new FormData();
   formData.set("name", payload.name);
   formData.set("serviceTypeId", String(payload.serviceTypeId));
+  formData.set("universId", String(payload.universId));
+  formData.set("perimetreExploitationId", String(payload.perimetreExploitationId));
+  formData.set("criticality", payload.criticality);
   if (payload.description) {
     formData.set("description", payload.description);
   }

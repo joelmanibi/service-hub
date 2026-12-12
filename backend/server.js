@@ -1,6 +1,7 @@
 const { port, env } = require('./src/config/env');
 const app = require('./src/app');
-const { sequelize } = require('./src/database');
+const db = require('./src/database');
+const { ensureReferenceData } = require('./src/database/referenceData');
 const logger = require('./src/config/logger');
 
 /**
@@ -11,8 +12,10 @@ const logger = require('./src/config/logger');
 
 const startServer = async () => {
   try {
-    await sequelize.authenticate();
+    await db.sequelize.authenticate();
     logger.info('Database connection established successfully.');
+
+    await ensureReferenceData(db);
 
     app.listen(port, () => {
       logger.info(`ServiceHub API running on port ${port} [${env}]`);

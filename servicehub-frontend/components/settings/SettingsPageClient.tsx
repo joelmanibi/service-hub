@@ -7,6 +7,8 @@ import { getStoredUser } from "@/lib/session";
 import TypeClientsPanel from "./TypeClientsPanel";
 import CountriesPanel from "./CountriesPanel";
 import ServiceTypesPanel from "./ServiceTypesPanel";
+import UniversPanel from "./UniversPanel";
+import PerimetresExploitationPanel from "./PerimetresExploitationPanel";
 import HostingsPanel from "./HostingsPanel";
 import PodsPanel from "./PodsPanel";
 import SupportLevelsPanel from "./SupportLevelsPanel";
@@ -16,6 +18,8 @@ import NetworksPanel from "./NetworksPanel";
 const TABS = [
   { id: "type-clients", label: "Types de client" },
   { id: "countries", label: "Pays" },
+  { id: "univers", label: "Univers" },
+  { id: "perimetres-exploitation", label: "Périmètres d'exploitation" },
   { id: "service-types", label: "Types de service" },
   { id: "cloud-service-models", label: "Modèles de service cloud" },
   { id: "hostings", label: "Hébergements" },
@@ -72,6 +76,8 @@ export default function SettingsPageClient() {
 
       {activeTab === "type-clients" && <TypeClientsPanel />}
       {activeTab === "countries" && <CountriesPanel />}
+      {activeTab === "univers" && <UniversPanel />}
+      {activeTab === "perimetres-exploitation" && <PerimetresExploitationPanel />}
       {activeTab === "service-types" && <ServiceTypesPanel />}
       {activeTab === "cloud-service-models" && <CloudServiceModelsPanel />}
       {activeTab === "hostings" && <HostingsPanel />}

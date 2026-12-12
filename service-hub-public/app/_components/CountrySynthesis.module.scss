@@ -1,0 +1,176 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.panel {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--sh-surface);
+  border: 1px solid var(--sh-line);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--sh-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panelTitle {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.125rem;
+}
+
+.high {
+  background-color: var(--sh-orange);
+}
+
+.other {
+  background-color: var(--sh-line);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* drapeau | pays | barre empilée + valeur */
+.row {
+  display: grid;
+  grid-template-columns: 1.75rem 10rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+}
+
+.flag {
+  width: 1.5rem;
+  height: 1.125rem;
+  object-fit: contain;
+}
+
+.flagFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.125rem;
+  background-color: var(--sh-chip);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.country {
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barCell {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+/* Barre empilée : segment "high" puis "autres", séparés de 2px. */
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 0.875rem;
+  min-width: 2px;
+}
+
+.value {
+  flex: 0 0 auto;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.concentrationValue {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sh-orange-text);
+}
+
+.podTable {
+  width: 100%;
+  font-size: 0.9375rem;
+  border-collapse: collapse;
+
+  th {
+    padding: 0 0 0.5rem;
+    color: var(--sh-muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    text-align: right;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+
+  td {
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--sh-line);
+    text-align: right;
+    font-weight: 700;
+  }
+
+  td:first-child {
+    font-size: 1rem;
+  }
+}
+
+.footnote {
+  margin: 0;
+  color: var(--sh-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 575.98px) {
+  .row {
+    grid-template-columns: 1.75rem 7rem minmax(0, 1fr);
+  }
+}

@@ -1,34 +1,23 @@
-import styles from "./ActiveFilters.module.scss";
-
-export type ActiveFilterChip = {
-  key: string;
-  label: string;
-  onRemove: () => void;
-};
+import type { ActiveFilterChip } from "./useFacetFilter";
 
 type ActiveFiltersProps = {
   chips: ActiveFilterChip[];
 };
 
-/**
- * Résumé visuel des filtres actifs sous forme de puces amovibles —
- * purement présentationnel : chaque puce rappelle le même handler de
- * bascule qui a servi à activer ce filtre (CatalogView), aucune
- * logique propre ici.
- */
+// Puces des filtres actifs, chacune retire son filtre.
 export default function ActiveFilters({ chips }: ActiveFiltersProps) {
   if (chips.length === 0) {
     return null;
   }
 
   return (
-    <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
-      <span className="small fw-semibold text-body-secondary">Filtres actifs :</span>
+    <div className="d-flex flex-wrap align-items-center gap-2">
+      <span className="small fw-bold">Filtres actifs :</span>
       {chips.map((chip) => (
         <button
           key={chip.key}
           type="button"
-          className={`btn btn-sm rounded-pill bg-body-tertiary text-body-secondary border-0 d-inline-flex align-items-center gap-1 ${styles.chip}`}
+          className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
           onClick={chip.onRemove}
           aria-label={`Retirer le filtre ${chip.label}`}
         >

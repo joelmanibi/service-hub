@@ -1,15 +1,16 @@
-import { getPublicServices } from "@/lib/publicApi";
-import CatalogView from "./_components/CatalogView";
+import { getPublicInstances, getPublicServices } from "@/lib/publicApi";
+import OverviewView from "./_components/OverviewView";
 
 export default async function Home() {
   let services: Awaited<ReturnType<typeof getPublicServices>> = [];
+  let instances: Awaited<ReturnType<typeof getPublicInstances>> = [];
   let loadError = false;
 
   try {
-    services = await getPublicServices();
+    [services, instances] = await Promise.all([getPublicServices(), getPublicInstances()]);
   } catch {
     loadError = true;
   }
 
-  return <CatalogView services={services} loadError={loadError} />;
+  return <OverviewView services={services} instances={instances} loadError={loadError} />;
 }

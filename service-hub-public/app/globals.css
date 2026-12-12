@@ -6,12 +6,39 @@
 
 /**
  * Thème ServiceHub Public — complète Boosted, ne le remplace jamais.
- * Ne redéfinit que ce que Boosted laisse volontairement vide (ombres),
- * à l'identique de servicehub-frontend/app/globals.css pour une
- * cohérence visuelle entre le site public et l'application interne.
+ * Direction "Orange" : en-tête et bandeaux noirs, fond blanc, orange
+ * réservé aux actions et aux accents, formes à angles droits, filets
+ * gris clair plutôt qu'ombres.
  */
 :root {
   --sh-orange: #ff7900;
+  /* Orange lisible sur fond blanc (texte, chiffres) — #ff7900 n'atteint
+     pas le contraste requis en texte sur blanc. */
+  --sh-orange-text: #f16e00;
+  /* Noir "de marque" : en-tête, bandeaux de fiche, pied de page, en-têtes
+     de tableau — identique dans les deux thèmes. */
+  --sh-black: #000;
+
+  /* Jetons dépendant du thème (clair ici, sombre plus bas). */
+  --sh-surface: #fff;
+  --sh-ink: #000;
+  --sh-band: #f4f4f4;
+  --sh-line: #ccc;
+  --sh-line-soft: #e5e5e5;
+  --sh-muted: #595959;
+  --sh-chip: #eee;
+  --sh-tint: #fff4eb;
+  --sh-note-bg: #fff8d6;
+  --sh-icon-ring: transparent;
+  /* Élément sélectionné : noir sur clair, blanc sur sombre. */
+  --sh-strong-bg: #000;
+  --sh-strong-fg: #fff;
+
+  /* Criticité d'un service (HIGH / MEDIUM / LOW). */
+  --sh-crit-high: #cd3c14;
+  --sh-crit-medium: #ffcc00;
+  --sh-crit-low: #32c832;
+
   --sh-space-xs: 0.25rem;
   --sh-space-sm: 0.5rem;
   --sh-space-md: 1rem;
@@ -24,6 +51,138 @@
   --bs-card-box-shadow: var(--bs-box-shadow-sm);
 }
 
+/* Thème sombre : activé par data-bs-theme="dark" sur <html> (Boosted
+   bascule alors ses propres variables, fond #141414). */
+[data-bs-theme="dark"] {
+  --sh-orange-text: #ff7900;
+  --sh-surface: #141414;
+  --sh-ink: #fff;
+  --sh-band: #1f1f1f;
+  --sh-line: #3d3d3d;
+  --sh-line-soft: #2b2b2b;
+  --sh-muted: #b3b3b3;
+  --sh-chip: #2b2b2b;
+  --sh-tint: #2e1c0b;
+  --sh-note-bg: #2e2800;
+  --sh-icon-ring: #3d3d3d;
+  --sh-strong-bg: #fff;
+  --sh-strong-fg: #000;
+}
+
 body {
   min-height: 100vh;
+}
+
+/* Conteneur de page : largeur de lecture plafonnée, marges latérales. */
+.sh-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 992px) {
+  .sh-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Tuile / carte à filet gris, angles droits. */
+.sh-tile {
+  background-color: var(--sh-surface);
+  border: 1px solid var(--sh-line);
+}
+
+/* Séparateurs internes discrets (le <hr> Boosted est noir plein). */
+.sh-tile hr {
+  color: var(--sh-line-soft);
+  opacity: 1;
+}
+
+/* Carré noir portant une icône orange (types de service, sections). */
+.sh-icon-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  background-color: var(--sh-black);
+  box-shadow: inset 0 0 0 1px var(--sh-icon-ring);
+  color: var(--sh-orange);
+  font-size: 1.25rem;
+}
+
+/* Étiquette rectangulaire (criticité, périmètre). */
+.sh-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.sh-label-sm {
+  padding: 0.0625rem 0.375rem;
+  font-size: 0.6875rem;
+}
+
+/* Point de statut d'instance (carré, bordé de noir pour rester visible
+   sur fond blanc comme sur fond noir). */
+.sh-status-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--sh-ink);
+}
+
+/* Tableaux de données "Orange" : en-tête noir, lignes filetées. */
+.sh-table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+
+.sh-table thead th {
+  background-color: var(--sh-black);
+  color: #fff;
+  font-weight: 700;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+
+.sh-table tbody tr:hover {
+  background-color: var(--sh-band);
+}
+
+/* Titre de section de page. */
+.sh-section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+/* Bouton bascule (filtres à puces carrées). */
+.sh-toggle {
+  min-height: 2.75rem;
+  border: 2px solid var(--sh-line);
+  background-color: var(--sh-surface);
+  color: var(--sh-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.sh-toggle:hover {
+  border-color: var(--sh-ink);
+}
+
+.sh-toggle[aria-pressed="true"] {
+  border-color: var(--sh-strong-bg);
+  background-color: var(--sh-strong-bg);
+  color: var(--sh-strong-fg);
 }

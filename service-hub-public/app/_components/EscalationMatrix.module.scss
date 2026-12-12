@@ -32,7 +32,7 @@
 
 .table th,
 .table td {
-  border: 1px solid #000;
+  border: 1px solid var(--sh-ink);
   padding: 0.45rem 0.6rem;
   vertical-align: middle;
 }
@@ -88,7 +88,7 @@
 }
 
 .missing {
-  background-color: #fff8e1;
+  background-color: var(--sh-note-bg);
   font-style: italic;
   text-align: center;
 }

@@ -86,7 +86,7 @@ export default function IpSearchModal({ onClose }: { onClose: () => void }) {
               <button type="button" className="btn-close" aria-label="Fermer" onClick={onClose} />
             </div>
             <div className="input-group">
-              <span className="input-group-text bg-white">
+              <span className="input-group-text bg-body">
                 {isPending ? (
                   <span className="spinner-border spinner-border-sm text-secondary" aria-hidden="true" />
                 ) : (

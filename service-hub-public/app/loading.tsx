@@ -1,41 +1,29 @@
-import Header from "./_components/Header";
-
 /**
- * Squelette affiché par Next.js pendant le chargement serveur de la
- * page (`getPublicServices()` dans page.tsx) — aucun état de chargement
- * n'existait auparavant (rendu bloquant). Purement visuel, via les
- * utilitaires `.placeholder`/`.placeholder-glow` déjà fournis par
+ * Squelette affiché pendant le chargement serveur d'une page (l'en-tête
+ * et le pied de page viennent du layout). Utilitaires `.placeholder` de
  * Boosted, sans nouvelle librairie.
  */
 export default function Loading() {
   return (
-    <div className="d-flex flex-column min-vh-100">
-      <Header />
-
-      <main className="flex-fill bg-body-tertiary py-4 px-3 px-lg-5" aria-busy="true" aria-label="Chargement du catalogue">
-        <div className="placeholder-glow mb-4" style={{ maxWidth: "40rem" }}>
-          <span className="placeholder col-6 rounded" style={{ height: "2rem", display: "block" }} />
+    <main className="flex-fill" aria-busy="true" aria-label="Chargement">
+      <div style={{ backgroundColor: "var(--sh-band)", borderBottom: "1px solid var(--sh-line)" }}>
+        <div className="sh-container py-5 placeholder-glow">
+          <span className="placeholder col-5 mb-3" style={{ height: "2.5rem", display: "block" }} />
+          <span className="placeholder col-12" style={{ height: "3.25rem", display: "block" }} />
         </div>
-
-        <div className="placeholder-glow mb-4">
-          <span className="placeholder col-12 rounded" style={{ height: "3rem", display: "block" }} />
-        </div>
-
-        <div className="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+      </div>
+      <div className="sh-container py-5">
+        <div className="d-grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}>
           {Array.from({ length: 8 }).map((_, index) => (
-            <div className="col" key={index}>
-              <div className="card h-100 border-0 shadow-sm placeholder-glow">
-                <div className="card-body">
-                  <span className="placeholder col-4 rounded mb-3" style={{ height: "1.25rem", display: "block" }} />
-                  <span className="placeholder col-8 rounded mb-3" style={{ height: "1.25rem", display: "block" }} />
-                  <span className="placeholder col-12 rounded mb-2" style={{ display: "block" }} />
-                  <span className="placeholder col-10 rounded" style={{ display: "block" }} />
-                </div>
-              </div>
+            <div className="sh-tile p-4 placeholder-glow" key={index}>
+              <span className="placeholder col-4 mb-3" style={{ height: "1.25rem", display: "block" }} />
+              <span className="placeholder col-8 mb-3" style={{ height: "1.25rem", display: "block" }} />
+              <span className="placeholder col-12 mb-2" style={{ display: "block" }} />
+              <span className="placeholder col-10" style={{ display: "block" }} />
             </div>
           ))}
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

@@ -26,4 +26,8 @@ module.exports = {
     VALIDATOR: 'VALIDATOR',
     USER: 'USER',
   },
+
+  // Criticité d'un service (module catalog). Liste fixe et fermée — ENUM
+  // en base (services.criticality), comme ROLES.
+  CRITICALITIES: ['HIGH', 'MEDIUM', 'LOW'],
 };

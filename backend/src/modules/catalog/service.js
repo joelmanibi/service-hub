@@ -1,6 +1,6 @@
 const { Op } = require('sequelize');
 
-const { Service, ServiceType, CloudServiceModel, Instance, InstanceHosting, Composant } = require('../../database');
+const { Service, ServiceType, Univers, PerimetreExploitation, CloudServiceModel, Instance, InstanceHosting, Composant } = require('../../database');
 const ApiError = require('../../shared/utils/ApiError');
 const { HTTP_STATUS } = require('../../shared/constants');
 
@@ -26,6 +26,13 @@ const CLOUD_SERVICE_MODELS_INCLUDE = {
   through: { attributes: [] },
 };
 
+const UNIVERS_INCLUDE = { model: Univers, as: 'univers', attributes: ['id', 'name'] };
+const PERIMETRE_EXPLOITATION_INCLUDE = {
+  model: PerimetreExploitation,
+  as: 'perimetreExploitation',
+  attributes: ['id', 'name'],
+};
+
 function generateCode(id) {
   return `SRV-${String(id).padStart(6, '0')}`;
 }
@@ -35,6 +42,22 @@ async function assertServiceTypeExists(serviceTypeId) {
 
   if (!serviceType) {
     throw new ApiError(HTTP_STATUS.NOT_FOUND, 'Type de service introuvable');
+  }
+}
+
+async function assertUniversExists(universId) {
+  const univers = await Univers.findByPk(universId);
+
+  if (!univers) {
+    throw new ApiError(HTTP_STATUS.NOT_FOUND, 'Univers introuvable');
+  }
+}
+
+async function assertPerimetreExploitationExists(perimetreExploitationId) {
+  const perimetre = await PerimetreExploitation.findByPk(perimetreExploitationId);
+
+  if (!perimetre) {
+    throw new ApiError(HTTP_STATUS.NOT_FOUND, "Périmètre d'exploitation introuvable");
   }
 }
 
@@ -89,7 +112,17 @@ async function resolveRelationalServiceIds({ clientId, hostingId, platformId }) 
   return ids;
 }
 
-async function list({ page, limit, search, clientId, hostingId, platformId }) {
+async function list({
+  page,
+  limit,
+  search,
+  clientId,
+  hostingId,
+  platformId,
+  criticality,
+  universId,
+  perimetreExploitationId,
+}) {
   const where = search
     ? {
         [Op.or]: [
@@ -99,6 +132,16 @@ async function list({ page, limit, search, clientId, hostingId, platformId }) {
         ],
       }
     : {};
+
+  if (criticality) {
+    where.criticality = criticality;
+  }
+  if (universId) {
+    where.universId = universId;
+  }
+  if (perimetreExploitationId) {
+    where.perimetreExploitationId = perimetreExploitationId;
+  }
 
   const relationalIds = await resolveRelationalServiceIds({ clientId, hostingId, platformId });
 
@@ -111,7 +154,7 @@ async function list({ page, limit, search, clientId, hostingId, platformId }) {
 
   const { rows, count } = await Service.findAndCountAll({
     where,
-    include: [CLOUD_SERVICE_MODELS_INCLUDE],
+    include: [CLOUD_SERVICE_MODELS_INCLUDE, UNIVERS_INCLUDE, PERIMETRE_EXPLOITATION_INCLUDE],
     order: [['name', 'ASC']],
     limit,
     offset: (page - 1) * limit,
@@ -128,7 +171,9 @@ async function list({ page, limit, search, clientId, hostingId, platformId }) {
 }
 
 async function getById(id) {
-  const service = await Service.findByPk(id, { include: [CLOUD_SERVICE_MODELS_INCLUDE] });
+  const service = await Service.findByPk(id, {
+    include: [CLOUD_SERVICE_MODELS_INCLUDE, UNIVERS_INCLUDE, PERIMETRE_EXPLOITATION_INCLUDE],
+  });
 
   if (!service) {
     throw new ApiError(HTTP_STATUS.NOT_FOUND, 'Service introuvable');
@@ -139,6 +184,8 @@ async function getById(id) {
 
 async function create(data) {
   await assertServiceTypeExists(data.serviceTypeId);
+  await assertUniversExists(data.universId);
+  await assertPerimetreExploitationExists(data.perimetreExploitationId);
   await assertCloudServiceModelsExist(data.cloudServiceModelIds);
 
   // `code` est requis et unique en base : on insère une valeur provisoire
@@ -147,6 +194,9 @@ async function create(data) {
   const service = await Service.create({
     name: data.name,
     serviceTypeId: data.serviceTypeId,
+    universId: data.universId,
+    perimetreExploitationId: data.perimetreExploitationId,
+    criticality: data.criticality,
     description: data.description,
     logoUrl: data.logoUrl,
     code: `TMP-${Date.now()}`,
@@ -168,6 +218,12 @@ async function update(id, data) {
 
   if (fields.serviceTypeId) {
     await assertServiceTypeExists(fields.serviceTypeId);
+  }
+  if (fields.universId) {
+    await assertUniversExists(fields.universId);
+  }
+  if (fields.perimetreExploitationId) {
+    await assertPerimetreExploitationExists(fields.perimetreExploitationId);
   }
   if (cloudServiceModelIds) {
     await assertCloudServiceModelsExist(cloudServiceModelIds);
