@@ -1,0 +1,5386 @@
+{
+  "generatedFrom": "Catalogue_GOS_new_realease_17112026_VF.xlsx",
+  "services": [
+    {
+      "name": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "description": "Passerelle pour le transfert de fichiers entre les services hébergés dans Orange Infra et les plateformes locales pays.",
+      "family": "Enabler",
+      "criticality": "low",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "OMS (orange media server)",
+      "description": "OMS désigne Orange Media Server, une plateforme de services vocaux, notamment utilisée pour construire et exécuter des services de téléphonie interactifs.",
+      "family": "Enabler",
+      "criticality": "low",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "OMS VAAS (ouvert grand public)",
+      "description": "OMS désigne Orange Media Server, une plateforme de services vocaux, notamment utilisée pour construire et exécuter des services de téléphonie interactifs.",
+      "family": "Enabler",
+      "criticality": "low",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "Bonus Program Vocal",
+      "description": "Plateforme de loyalty management",
+      "family": "Business App",
+      "criticality": "low",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "Messaging pro (B2B)",
+      "description": "Solution destinée aux B2B pour l'envoi de broadcast SMS et voix vers les clients.",
+      "family": "VAS",
+      "criticality": "medium",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "WAAAT",
+      "description": "Solution d'authentification implicite des abonnés",
+      "family": "Enabler",
+      "criticality": "medium",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "OTAP",
+      "description": "Solution de Device Management : Automatic Device Detection, Automatic Device Configuration, Device Repository, Device Analytics, SIM controls, EIR Block,..",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "MVA (Media Vocal Automatise)",
+      "description": "Solution vocale d'enquête de la satisfaction client",
+      "family": "Business App",
+      "criticality": "low",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "AAS (api advance suite)",
+      "description": "AAS est un ensemble de composants permettant de créer, de gérer et de mettre à disposition les API des filiales d'Orange auprès de ces prestataires de services.",
+      "family": "Enabler",
+      "criticality": "high",
+      "infraTypes": [
+        "Vmware(ESXI)+OPC PAYS+OPC VITIB"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "USSD SHOP",
+      "description": "Solution technologique permettant à des tiers d’accéder au réseau d’Orange et ses équipements (USSD gateway, et indirectement SMSC, IN, IT) . Ce portail donne la possibilité à un Partenaire (ASP) de créer et mettre en ligne ses services et contenus via un accès web. Les services on-line pourront être vus et achetés par l’ensemble des clients Orange OMEA via un accès USSD bien défini.",
+      "family": "VAS",
+      "criticality": "medium",
+      "infraTypes": [
+        "VMware-C7000 (IaaS)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "Orange Money compliance (EME)",
+      "description": "Plateforme de conformité destinée à aider Orange Money à identifier les clients à risque et à lutter contre le blanchiment d'argent, le financement du terrorisme et les activités financières suspectes.",
+      "family": "FRA & Compliance",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-C7000 (IaaS)"
+      ],
+      "dr": true,
+      "drCountries": [
+        "RUFISQUE"
+      ]
+    },
+    {
+      "name": "Orange Bank (OBA)",
+      "description": "Plateforme de conformité destinée à aider Orange Banque à identifier les clients à risque et à lutter contre le blanchiment d'argent, le financement du terrorisme et les activités financières suspectes.",
+      "family": "FRA & Compliance",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-C7000 (IaaS)"
+      ],
+      "dr": true,
+      "drCountries": [
+        "RUFISQUE"
+      ]
+    },
+    {
+      "name": "OneFRA",
+      "description": "Plateforme mutualisée de Fraud et revenue assurance",
+      "family": "FRA & Compliance",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-C7000 (IaaS)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "OCTAVE",
+      "description": "Plateforme TV permettant d'obtenir des chaînes et de la VOD à partir de décodeur",
+      "family": "TVaaS",
+      "criticality": "medium",
+      "infraTypes": [
+        "VMware-VxRail"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "KAABU Mobile",
+      "description": "Kaabumobile est une plateforme qui centralise les opérations commerciales liées aux services télécoms et à Orange Money, notamment la vente et l’activation de cartes SIM, l’identification des clients, le remplacement de cartes SIM (SIM Swap), la cession de lignes et la souscription aux services Orange Money.",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-Synergy",
+        "Vmware(ESXI)"
+      ],
+      "dr": true,
+      "drCountries": [
+        "OCM"
+      ]
+    },
+    {
+      "name": "MAXIT 2.0",
+      "description": "MAX it est une super-application mobile qui centralise, au sein d’une interface unique, les services de télécommunications, les services financiers via Orange Money et une marketplace de produits et de contenus numériques. Elle permet aux utilisateurs de gérer leurs lignes mobiles, d’effectuer des transactions financières et d’accéder à divers services numériques du quotidien",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "GCS-Synergy,Pass + IaaS"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "MAXIT - KEYRUS",
+      "description": "MAX it est une super-application mobile qui centralise, au sein d’une interface unique, les services de télécommunications, les services financiers via Orange Money et une marketplace de produits et de contenus numériques. Elle permet aux utilisateurs de gérer leurs lignes mobiles, d’effectuer des transactions financières et d’accéder à divers services numériques du quotidien",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "OPC,PaaS Openshift"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "MAXIT - SUGU",
+      "description": "MAX it est une super-application mobile qui centralise, au sein d’une interface unique, les services de télécommunications, les services financiers via Orange Money et une marketplace de produits et de contenus numériques. Elle permet aux utilisateurs de gérer leurs lignes mobiles, d’effectuer des transactions financières et d’accéder à divers services numériques du quotidien",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-Synergy"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "PRM (Partners & Relationship Management)",
+      "description": "PRM est une solution destinée aux opérateurs télécoms, conçue pour faciliter la monétisation des services, la gestion des abonnements et la facturation de nouvelles offres digitales.",
+      "family": "Enabler",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-Synergy"
+      ],
+      "dr": true,
+      "drCountries": [
+        "Tous les pays hébergés en PROD"
+      ]
+    },
+    {
+      "name": "OM-Pay",
+      "description": "OMPAY est une application dédiée aux paiements marchands et aux transferts d’argent. Elle complète l’application Max it sans la remplacer.",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "GCS-Synergy"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "GTW Orange Money - Naomi",
+      "description": "Passerelle exposant des APIs dédiés et utilisés par Orange Money",
+      "family": "Enabler",
+      "criticality": "high",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": true,
+      "drCountries": [
+        "ALL"
+      ]
+    },
+    {
+      "name": "RMS Zebra (Comviva)",
+      "description": "Retailer Management Suite (RMS), permet de booster le revenu généré par les revendeurs en s'appuyant sur IRIS (Offres Voice, sms, internet or VAS) et RLMS (Commercial challenge and fidelity program)",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "Vmware(ESXI)"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "Dimension",
+      "description": "Dimensions est une solution destinée aux opérateurs télécoms, conçue pour faciliter la monétisation des services, la gestion des abonnements et la facturation de nouvelles offres digitales.",
+      "family": "Enabler",
+      "criticality": "medium",
+      "infraTypes": [
+        "OPC VITIB (IaaS)"
+      ],
+      "dr": null,
+      "drCountries": []
+    },
+    {
+      "name": "SIEM (Arcsight)",
+      "description": "SIEM (Security Information and Event Management) plateforme de gestion des informations et des événements de sécurité. Il collecte et corrèle les événements provenant de différentes sources IT afin de détecter des comportements suspects, générer des alertes de sécurité et aider les équipes à réagir.",
+      "family": "Security PF",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-C7000 (IaaS)"
+      ],
+      "dr": null,
+      "drCountries": []
+    },
+    {
+      "name": "SIEM DR (Arcsight)",
+      "description": "SIEM (Security Information and Event Management) plateforme de gestion des informations et des événements de sécurité. Il collecte et corrèle les événements provenant de différentes sources IT afin de détecter des comportements suspects, générer des alertes de sécurité et aider les équipes à réagir.",
+      "family": "Security PF",
+      "criticality": "high",
+      "infraTypes": [],
+      "dr": null,
+      "drCountries": []
+    },
+    {
+      "name": "OTRS",
+      "description": "Outil de ticketing utilisé par MEA-SEC",
+      "family": "Security PF",
+      "criticality": "low",
+      "infraTypes": [],
+      "dr": null,
+      "drCountries": []
+    },
+    {
+      "name": "TCMPP (Mini Apps)",
+      "description": "Plateforme de gestion de Mini-Apps",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-Synergy"
+      ],
+      "dr": true,
+      "drCountries": [
+        "Tous les pays hébergés en PROD"
+      ]
+    },
+    {
+      "name": "TCMPP (Instant messaging)",
+      "description": "Solution d'instant messaging pour Maxit",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "VMware-Synergy"
+      ],
+      "dr": true,
+      "drCountries": [
+        "Tous les pays hébergés en PROD"
+      ]
+    },
+    {
+      "name": "TousButeurs AFCON",
+      "description": "Application AFCON (Tousbuteurs) sponsorisé par la Digital Platform, développée par Orange Egypt et hébergée par le GOS. Elle est utilisée par les filiales MEA pour proposer à leurs clients finaux des offres conçues pour la CAN.",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "VMware-Synergy"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "Orange energie OSE",
+      "description": "Orange Énergie (OSE) est un service de fourniture et de gestion de solutions d'énergie solaire permettant aux particuliers et aux professionnels de bénéficier d'une alimentation électrique autonome. Il repose sur la mise à disposition de kits solaires comprenant notamment des panneaux photovoltaïques, des batteries de stockage et des équipements électriques adaptés aux besoins des utilisateurs. Le service intègre également des mécanismes digitaux de souscription, de paiement et de suivi des abonnements, notamment via Orange Money, ainsi que des prestations d'installation, de maintenance et d'assistance après-vente.",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "OPC,PaaS Openshift"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "Orange energie OSM",
+      "description": "Orange Smart Metering (OSM) est une plateforme digitale de gestion intelligente des compteurs électriques connectés, destinée aux opérateurs et distributeurs d'énergie. Elle permet d'assurer la collecte automatisée des données de consommation, la supervision et l'administration à distance des compteurs, la gestion des opérations de prépaiement et de facturation, ainsi que la détection des anomalies et des tentatives de fraude. La solution s'appuie sur les technologies IoT, les réseaux de communication mobile et les services de paiement électronique afin d'améliorer l'efficacité opérationnelle des distributeurs d'énergie, de sécuriser leurs revenus et d'optimiser la qualité de service fournie aux consommateurs.",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "OPC,IaaS Openshift"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "USSD Orange Madagascar",
+      "description": "USSD Gateway",
+      "family": "Business App",
+      "criticality": "high",
+      "infraTypes": [
+        "GCS-Synergy,IaaS"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "GMLC Orange Madagascar",
+      "description": "Gateway Mobile Location Centre (GMLC)",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "GCS-Synergy,IaaS"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "ERH Orange Madagascar",
+      "description": "Application RH",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "OPC,PaaS Openshift"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "SAGE Orange Madagascar",
+      "description": "Applications de compatabilité",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "VMware-Synergy"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "MJIRO",
+      "description": "add-ons pour applications d'énergie solaire conçus pour optimiser, surveiller, étendre et automatiser les performances des installations de panneaux solaires photovoltaïques.",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "OPC,PaaS Openshift"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "STAR",
+      "description": "add-ons pour applications d'énergie solaire conçus pour optimiser, surveiller, étendre et automatiser les performances des installations de panneaux solaires photovoltaïques.",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "OPC,PaaS Openshift"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "NANOE",
+      "description": "add-ons pour applications d'énergie solaire conçus pour optimiser, surveiller, étendre et automatiser les performances des installations de panneaux solaires photovoltaïques.",
+      "family": "Business App",
+      "criticality": "medium",
+      "infraTypes": [
+        "OPC,PaaS Openshift"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "ITOP (OMG-DIGITALISATION )",
+      "description": "Services de digitalisation de process internes OMG",
+      "family": "ITSM",
+      "criticality": "low",
+      "infraTypes": [
+        "GCS-Synergy,IaaS"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "DataIA-Stack",
+      "description": "Services de Datavizualition & analytics",
+      "family": "DATA IA",
+      "criticality": "high",
+      "infraTypes": [
+        "GCS-Synergy,PaaS"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "DKS Cloudoor",
+      "description": "Door Kubernetes Service (DKS), infra K8S avec des services avancés comme les pipelines CI/CD et les passerelles API",
+      "family": "IaaS",
+      "criticality": "high",
+      "infraTypes": [
+        "GCS-Synergy,IaaS"
+      ],
+      "dr": false,
+      "drCountries": []
+    },
+    {
+      "name": "Monitor IT",
+      "description": "Multiple services internes du CSP FRA",
+      "family": "PaaS",
+      "criticality": "medium",
+      "infraTypes": [
+        "GCS-Synergy,PaaS"
+      ],
+      "dr": false,
+      "drCountries": []
+    }
+  ],
+  "instances": [
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Maroc",
+        "code": "ORANGE_MA",
+        "country": {
+          "name": "Maroc",
+          "code": "MA"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OneFRA",
+      "client": {
+        "kind": "country",
+        "name": "Orange Maroc",
+        "code": "ORANGE_MA",
+        "country": {
+          "name": "Maroc",
+          "code": "MA"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Mobileum"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - KEYRUS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Maroc",
+        "code": "ORANGE_MA",
+        "country": {
+          "name": "Maroc",
+          "code": "MA"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "KEYRUS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Tunisie",
+        "code": "ORANGE_TN",
+        "country": {
+          "name": "Tunisie",
+          "code": "TN"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - KEYRUS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Tunisie",
+        "code": "ORANGE_TN",
+        "country": {
+          "name": "Tunisie",
+          "code": "TN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "KEYRUS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Tunisie",
+        "code": "ORANGE_TN",
+        "country": {
+          "name": "Tunisie",
+          "code": "TN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Bonus Program Vocal",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Intersec"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - KEYRUS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "KEYRUS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS VAAS (ouvert grand public)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Bonus Program Vocal",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Intersec"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "USSD SHOP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Bank (OBA)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OM-Pay",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "USSD SHOP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Bonus Program Vocal",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Intersec"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "USSD SHOP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Bank (OBA)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - SUGU",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Messaging pro (B2B)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MVA (Media Vocal Automatise)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - SUGU",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - SUGU",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS VAAS (ouvert grand public)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OneFRA",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Mobileum"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - KEYRUS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "KEYRUS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Messaging pro (B2B)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - SUGU",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Bonus Program Vocal",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Intersec"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Messaging pro (B2B)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MVA (Media Vocal Automatise)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "USSD SHOP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OneFRA",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "Mobileum"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT 2.0",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "Digital Platforms"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - KEYRUS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "KEYRUS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Messaging pro (B2B)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - KEYRUS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "KEYRUS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Bonus Program Vocal",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Intersec"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MVA (Media Vocal Automatise)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "USSD SHOP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Bank (OBA)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OneFRA",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Mobileum"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OCTAVE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "VO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - KEYRUS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "KEYRUS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OM-Pay",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Messaging pro (B2B)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OneFRA",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "Mobileum"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - SUGU",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "PRM (Partners & Relationship Management)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "TIMWETECH"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OneFRA",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Mobileum"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - SUGU",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "GTW mutualisée (transfert fichiers, sms-c, ussd…)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OMS (orange media server)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Bonus Program Vocal",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Intersec"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "WAAAT",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Sofrecom"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OTAP",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra",
+        "VITIB"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "Invigo"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MVA (Media Vocal Automatise)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "Orange Money compliance (EME)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS",
+      "vendor": "FICO/OLS"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "OneFRA",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Mobileum"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "KAABU Mobile",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT 2.0",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB",
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "GOS + PAYS",
+      "vendor": "Digital Platforms"
+    },
+    {
+      "pod": "GOS APP",
+      "serviceName": "MAXIT - SUGU",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "DC Pays"
+      ],
+      "preprod": true,
+      "supportApp": "GOS",
+      "supportInfra": "PAYS",
+      "vendor": "Orange Mali"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "DKS Cloudoor",
+      "client": {
+        "kind": "internal",
+        "name": "B2B",
+        "code": "B2B"
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Cloudoor",
+      "supportInfra": "GOS",
+      "vendor": "Cloudoor"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Monitor IT",
+      "client": {
+        "kind": "internal",
+        "name": "CSP FR&A",
+        "code": "CSP_FRA"
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "CSP FR&A",
+      "supportInfra": "GOS",
+      "vendor": "CSP FR&A"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Égypte",
+        "code": "ORANGE_EG",
+        "country": {
+          "name": "Égypte",
+          "code": "EG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Égypte",
+        "code": "ORANGE_EG",
+        "country": {
+          "name": "Égypte",
+          "code": "EG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Égypte",
+        "code": "ORANGE_EG",
+        "country": {
+          "name": "Égypte",
+          "code": "EG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Maroc",
+        "code": "ORANGE_MA",
+        "country": {
+          "name": "Maroc",
+          "code": "MA"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Maroc",
+        "code": "ORANGE_MA",
+        "country": {
+          "name": "Maroc",
+          "code": "MA"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Maroc",
+        "code": "ORANGE_MA",
+        "country": {
+          "name": "Maroc",
+          "code": "MA"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "TousButeurs AFCON",
+      "client": {
+        "kind": "country",
+        "name": "Orange Maroc",
+        "code": "ORANGE_MA",
+        "country": {
+          "name": "Maroc",
+          "code": "MA"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Orange-Egypt",
+      "supportInfra": "GOS",
+      "vendor": "Orange-Egypt"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Jordanie",
+        "code": "ORANGE_JO",
+        "country": {
+          "name": "Jordanie",
+          "code": "JO"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "TCMPP (Mini Apps)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Tencent",
+      "supportInfra": "GOS",
+      "vendor": "Tencent"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSM",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sénégal",
+        "code": "ORANGE_SN",
+        "country": {
+          "name": "Sénégal",
+          "code": "SN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Dimension",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "DIGITRAL",
+      "supportInfra": "GOS",
+      "vendor": null
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSM",
+      "client": {
+        "kind": "country",
+        "name": "Orange Mali",
+        "code": "ORANGE_ML",
+        "country": {
+          "name": "Mali",
+          "code": "ML"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Dimension",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "DIGITRAL",
+      "supportInfra": "GOS",
+      "vendor": null
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSM",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Conakry",
+        "code": "ORANGE_GN",
+        "country": {
+          "name": "Guinée Conakry",
+          "code": "GN"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Dimension",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "DIGITRAL",
+      "supportInfra": "GOS",
+      "vendor": null
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Guinée Bissau",
+        "code": "ORANGE_GW",
+        "country": {
+          "name": "Guinée Bissau",
+          "code": "GW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSM",
+      "client": {
+        "kind": "country",
+        "name": "Orange Sierra Leone",
+        "code": "ORANGE_SL",
+        "country": {
+          "name": "Sierra Leone",
+          "code": "SL"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Dimension",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "DIGITRAL",
+      "supportInfra": "GOS",
+      "vendor": null
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Centrafrique",
+        "code": "ORANGE_CF",
+        "country": {
+          "name": "Centrafrique",
+          "code": "CF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Botswana",
+        "code": "ORANGE_BW",
+        "country": {
+          "name": "Botswana",
+          "code": "BW"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "TCMPP (Mini Apps)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Tencent",
+      "supportInfra": "GOS",
+      "vendor": "Tencent"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "TCMPP (Instant messaging)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Tencent",
+      "supportInfra": "GOS",
+      "vendor": "Tencent"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Cameroun",
+        "code": "ORANGE_CM",
+        "country": {
+          "name": "Cameroun",
+          "code": "CM"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Madagascar",
+        "code": "ORANGE_MG",
+        "country": {
+          "name": "Madagascar",
+          "code": "MG"
+        }
+      },
+      "status": "on-going",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Dimension",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": true,
+      "supportApp": "DIGITRAL",
+      "supportInfra": "GOS",
+      "vendor": null
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "TCMPP (Mini Apps)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Tencent",
+      "supportInfra": "GOS",
+      "vendor": "Tencent"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "TousButeurs AFCON",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Orange-Egypt",
+      "supportInfra": "GOS",
+      "vendor": "Orange-Egypt"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSM",
+      "client": {
+        "kind": "country",
+        "name": "Orange Côte d'Ivoire",
+        "code": "ORANGE_CI",
+        "country": {
+          "name": "Côte d'Ivoire",
+          "code": "CI"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "RMS Zebra (Comviva)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "stop",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "OTRS",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "OTRS"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Congo Démocratique",
+        "code": "ORANGE_CD",
+        "country": {
+          "name": "Congo Démocratique",
+          "code": "CD"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "GTW Orange Money - Naomi",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": false,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "SSPO"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Liberia",
+        "code": "ORANGE_LR",
+        "country": {
+          "name": "Liberia",
+          "code": "LR"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "AAS (api advance suite)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "Orange Infra"
+      ],
+      "preprod": true,
+      "supportApp": "SSPO",
+      "supportInfra": "GOS",
+      "vendor": "Orange Innov Tunisie"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "SIEM DR (Arcsight)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "MEA SEC",
+      "supportInfra": "GOS",
+      "vendor": "Arcsigth"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "TCMPP (Instant messaging)",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "Tencent",
+      "supportInfra": "GOS",
+      "vendor": "Tencent"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSE",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    },
+    {
+      "pod": "GOS INFRA",
+      "serviceName": "Orange energie OSM",
+      "client": {
+        "kind": "country",
+        "name": "Orange Burkina Faso",
+        "code": "ORANGE_BF",
+        "country": {
+          "name": "Burkina Faso",
+          "code": "BF"
+        }
+      },
+      "status": "ok",
+      "hostings": [
+        "VITIB"
+      ],
+      "preprod": null,
+      "supportApp": "INNOV",
+      "supportInfra": "GOS",
+      "vendor": "INNOV"
+    }
+  ]
+}
