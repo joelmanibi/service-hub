@@ -402,7 +402,47 @@ async function searchInstancesByIp(query) {
   return { query: term, total: instances.length, truncated, instances };
 }
 
+// Univers (page d'accueil du site public) : description courte, offres
+// et nombre de services rattachés. Ordre d'affichage : celui de création
+// (ASM, IM, HPM, NSM), pas l'ordre alphabétique.
+async function listUnivers() {
+  const [univers, services] = await Promise.all([
+    Univers.findAll({ attributes: ['id', 'name', 'description', 'summary', 'offers'], order: [['id', 'ASC']] }),
+    Service.findAll({ attributes: ['universId'] }),
+  ]);
+
+  const counts = services.reduce((acc, { universId }) => {
+    if (universId != null) acc.set(universId, (acc.get(universId) ?? 0) + 1);
+    return acc;
+  }, new Map());
+
+  return univers.map((item) => ({
+    id: item.id,
+    name: item.name,
+    description: item.description,
+    summary: item.summary,
+    offers: item.offers,
+    serviceCount: counts.get(item.id) ?? 0,
+  }));
+}
+
+// Date de la dernière modification d'un service ou d'une instance
+// (affichée « Données au … » sur le site public). `null` si le catalogue
+// est vide.
+async function getCatalogMeta() {
+  const [servicesUpdatedAt, instancesUpdatedAt] = await Promise.all([
+    Service.max('updatedAt'),
+    Instance.max('updatedAt'),
+  ]);
+  const dates = [servicesUpdatedAt, instancesUpdatedAt].filter(Boolean).map((value) => new Date(value));
+  const lastUpdatedAt = dates.length ? new Date(Math.max(...dates.map((date) => date.getTime()))) : null;
+
+  return { lastUpdatedAt: lastUpdatedAt ? lastUpdatedAt.toISOString() : null };
+}
+
 module.exports = {
+  getCatalogMeta,
+  listUnivers,
   listServices,
   getServiceById,
   listServiceInstances,

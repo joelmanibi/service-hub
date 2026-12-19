@@ -80,6 +80,24 @@ const updateNamedSchema = Joi.object({
   description: Joi.string().trim().max(255).allow('', null),
 }).min(1);
 
+// Univers : nom + description, plus une description courte (français)
+// et une liste d'offres affichées sur la page d'accueil du site public.
+const universFields = {
+  description: Joi.string().trim().max(255).allow('', null),
+  summary: Joi.string().trim().max(255).allow('', null),
+  offers: Joi.array().items(Joi.string().trim().max(150)).max(50),
+};
+
+const createUniversSchema = Joi.object({
+  name: Joi.string().trim().max(150).required(),
+  ...universFields,
+});
+
+const updateUniversSchema = Joi.object({
+  name: Joi.string().trim().max(150),
+  ...universFields,
+}).min(1);
+
 const listQuerySchema = Joi.object({
   page: Joi.number().integer().min(1).default(1),
   limit: Joi.number().integer().min(1).max(100).default(10),
@@ -88,6 +106,8 @@ const listQuerySchema = Joi.object({
 
 module.exports = {
   createNamedSchema,
+  createUniversSchema,
+  updateUniversSchema,
   updateNamedSchema,
   idParamSchema,
   createSchema,

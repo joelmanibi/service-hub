@@ -11,6 +11,8 @@ const {
   updateHostingSchema,
   createNamedSchema,
   updateNamedSchema,
+  createUniversSchema,
+  updateUniversSchema,
   listQuerySchema,
 } = require('./validator');
 const validate = require('../../middlewares/validate');
@@ -55,7 +57,7 @@ const router = Router();
 
 router.use(authGuard);
 
-router.use('/univers', buildReferenceRouter(controllers.univers, createNamedSchema, updateNamedSchema));
+router.use('/univers', buildReferenceRouter(controllers.univers, createUniversSchema, updateUniversSchema));
 router.use(
   '/perimetres-exploitation',
   buildReferenceRouter(controllers.perimetreExploitation, createNamedSchema, updateNamedSchema)

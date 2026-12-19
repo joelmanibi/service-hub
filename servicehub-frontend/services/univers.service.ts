@@ -4,8 +4,9 @@ import apiClient from "@/lib/axios";
  * Service Univers (référentiel `Univers`, module settings côté backend —
  * GET/POST/PUT sous /settings/univers, ADMIN/VALIDATOR ; DELETE réservé
  * ADMIN). Un univers regroupe un ou plusieurs services ; un service
- * appartient à un seul univers. Uniquement nom + description (pas de
- * `code`). Soft delete, refusé par le backend tant que des services y
+ * appartient à un seul univers. Nom, description, description courte
+ * et offres (affichées sur la page d'accueil du site public), pas de
+ * `code`. Soft delete, refusé par le backend tant que des services y
  * sont rattachés.
  */
 
@@ -19,6 +20,10 @@ export interface Univers {
   id: number;
   name: string;
   description: string | null;
+  // Description courte (français) et offres affichées sur la page
+  // d'accueil du site public.
+  summary: string | null;
+  offers: string[];
 }
 
 export interface PaginatedResult<T> {
@@ -32,6 +37,8 @@ export interface PaginatedResult<T> {
 export interface UniversPayload {
   name: string;
   description?: string;
+  summary?: string;
+  offers?: string[];
 }
 
 export interface ListUniversParams {

@@ -16,6 +16,8 @@ const authGuard = require('../../middlewares/auth');
 
 const router = Router();
 
+router.get('/meta', controller.getCatalogMeta);
+router.get('/univers', controller.listUnivers);
 router.get('/services', controller.listServices);
 router.get('/instances', controller.listInstances);
 router.get('/services/:id', validate(idParamSchema, 'params'), controller.getServiceById);

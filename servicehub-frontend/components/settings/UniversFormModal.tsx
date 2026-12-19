@@ -9,11 +9,24 @@ import type { Univers } from "@/services/univers.service";
 import { getApiErrorMessage } from "@/lib/apiError";
 
 // Aligné sur les validators Joi du backend
-// (modules/settings/validator.js — createNamedSchema/updateNamedSchema).
+// (modules/settings/validator.js — createUniversSchema/updateUniversSchema).
+// Les offres sont saisies une par ligne et envoyées en tableau.
 const universFormSchema = z.object({
   name: z.string().trim().min(1, "Le nom est requis.").max(150),
   description: z.string().trim().max(255).optional().or(z.literal("")),
+  summary: z.string().trim().max(255).optional().or(z.literal("")),
+  offers: z
+    .string()
+    .refine((value) => splitOffers(value).length <= 50, "50 offres au maximum.")
+    .refine((value) => splitOffers(value).every((offer) => offer.length <= 150), "150 caractères au maximum par offre."),
 });
+
+export function splitOffers(value: string | undefined): string[] {
+  return (value ?? "")
+    .split("\n")
+    .map((offer) => offer.trim())
+    .filter((offer) => offer !== "");
+}
 
 export type UniversFormValues = z.infer<typeof universFormSchema>;
 
@@ -44,6 +57,8 @@ export default function UniversFormModal({ mode, univers, onClose, onSubmit }: U
     defaultValues: {
       name: univers?.name ?? "",
       description: univers?.description ?? "",
+      summary: univers?.summary ?? "",
+      offers: (univers?.offers ?? []).join("\n"),
     },
     mode: "onChange",
   });
@@ -122,6 +137,46 @@ export default function UniversFormModal({ mode, univers, onClose, onSubmit }: U
             {errors.description && (
               <div className="invalid-feedback" role="alert">
                 {errors.description.message}
+              </div>
+            )}
+          </div>
+
+          <div className="col-12">
+            <label htmlFor="summary" className="form-label">
+              Description courte <span className="text-body-secondary">(page d&apos;accueil du site public)</span>
+            </label>
+            <textarea
+              id="summary"
+              className={`form-control${errors.summary ? " is-invalid" : ""}`}
+              aria-invalid={errors.summary ? "true" : "false"}
+              rows={2}
+              {...register("summary")}
+            />
+            {errors.summary && (
+              <div className="invalid-feedback" role="alert">
+                {errors.summary.message}
+              </div>
+            )}
+          </div>
+
+          <div className="col-12">
+            <label htmlFor="offers" className="form-label">
+              Offres <span className="text-body-secondary">(une par ligne)</span>
+            </label>
+            <textarea
+              id="offers"
+              className={`form-control${errors.offers ? " is-invalid" : ""}`}
+              aria-invalid={errors.offers ? "true" : "false"}
+              aria-describedby="offers-help"
+              rows={6}
+              {...register("offers")}
+            />
+            <div id="offers-help" className="form-text">
+              Affichées sous forme d&apos;étiquettes sur la page d&apos;accueil, dans cet ordre.
+            </div>
+            {errors.offers && (
+              <div className="invalid-feedback" role="alert">
+                {errors.offers.message}
               </div>
             )}
           </div>

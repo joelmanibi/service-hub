@@ -1,4 +1,5 @@
 const logger = require('../config/logger');
+const { UNIVERS_CONTENT } = require('./universContent');
 
 /**
  * Données de référence garanties au démarrage du serveur.
@@ -19,7 +20,13 @@ const logger = require('../config/logger');
  * existantes ne sont jamais modifiées.
  */
 
-const UNIVERS = [{ name: 'DOC' }];
+// Les 4 domaines d'activité du modèle opérationnel GOS (RaaB).
+const UNIVERS = UNIVERS_CONTENT.map(({ name, description, summary, offers }) => ({
+  name,
+  description,
+  summary,
+  offers,
+}));
 
 const PERIMETRES_EXPLOITATION = [
   {
@@ -206,7 +213,12 @@ async function resolveClient(db, { name, code, typeClient, country }) {
 }
 
 async function ensureReferenceData(db) {
-  await ensureValues(db.Univers, 'Univers', UNIVERS);
+  await ensureValues(db.Univers, 'Univers', UNIVERS, async ({ name, description, summary, offers }) => ({
+    name,
+    description,
+    summary,
+    offers,
+  }));
   await ensureValues(db.PerimetreExploitation, "Périmètres d'exploitation", PERIMETRES_EXPLOITATION);
   await ensureValues(db.ServiceType, 'Types de service', SERVICE_TYPES);
   await ensureValues(db.StatutInstance, "Statuts d'instance", INSTANCE_STATUSES);

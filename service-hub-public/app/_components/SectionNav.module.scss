@@ -1,0 +1,72 @@
+// Sous-menu de la vue d'ensemble : fixé sous l'en-tête (4rem) à partir
+// du format tablette ; simple barre de liens sur mobile.
+
+.nav {
+  background-color: color-mix(in srgb, var(--sh-surface) 88%, transparent);
+  border-bottom: 1px solid var(--sh-line);
+  backdrop-filter: saturate(1.4) blur(10px);
+
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    min-height: 3rem;
+    padding: 0 0.875rem;
+    color: var(--sh-ink);
+    transition: color 0.2s ease;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--sh-orange-text);
+    }
+
+    /* soulignement qui se déploie depuis le centre */
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0.875rem;
+      bottom: 0;
+      left: 0.875rem;
+      height: 3px;
+      background-color: var(--sh-orange);
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    &[aria-current="location"] {
+      color: var(--sh-ink);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .nav {
+    position: sticky;
+    top: 4rem;
+    z-index: 1010;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a,
+  .nav a::after {
+    transition: none;
+  }
+}

@@ -1,6 +1,33 @@
 .hero {
+  position: relative;
+  overflow: hidden;
   background-color: var(--sh-black);
   color: #fff;
+}
+
+/* Décor du bandeau : halo orange et quadrillage discret, estompés. */
+.heroDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 26rem at 88% -10%, rgb(255 121 0 / 0.28), transparent 70%),
+    radial-gradient(30rem 20rem at 70% 110%, rgb(255 121 0 / 0.1), transparent 70%);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    mask-image: radial-gradient(60rem 30rem at 85% 0%, #000, transparent 75%);
+  }
+}
+
+.heroInner {
+  position: relative;
 }
 
 .heroTitle {
@@ -44,14 +71,60 @@
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1px;
-  background-color: #333;
-  border: 1px solid #333;
 
+  /* séparateurs portés par chaque tuile (et non par un fond de grille),
+     pour qu'ils apparaissent avec elle */
   > div {
     padding: 1.25rem 1.5rem;
     background-color: var(--sh-black);
+    outline: 1px solid #333;
+  }
+}
+
+/* Tuile de chiffre clé : liseré orange au survol. */
+.kpi {
+  position: relative;
+  transition: background-color 0.25s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background-color: var(--sh-orange);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &:hover {
+    background-color: #111 !important;
+
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.kpiValue {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rythme vertical entre les sections de la page. */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 5rem;
+}
+
+@media (max-width: 767.98px) {
+  .sections {
+    gap: 3rem;
+    padding-top: 2.5rem;
   }
 }
 
@@ -66,36 +139,70 @@
 .kpiLabel {
   display: block;
   margin-top: 0.5rem;
-  color: #ddd;
+  color: #fff;
+  font-weight: 700;
+}
+
+.kpiDetail {
+  display: block;
+  margin-top: 0.25rem;
+  color: #bbb;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+/* Date des données + définitions, sous les chiffres clés. */
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 2rem;
+  color: #ccc;
+  font-size: 0.875rem;
+}
+
+.definitions {
+  summary {
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--sh-orange);
+    }
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 40rem);
+    gap: 0.5rem 1.5rem;
+    margin: 0.75rem 0 0;
+  }
+
+  dt {
+    color: #fff;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .definitions dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.anchor {
+  scroll-margin-top: 8.5rem;
 }
 
 .grid2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 1.5rem;
-}
-
-.typesGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.tileLink {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--sh-line);
-  background-color: var(--sh-surface);
-  color: var(--sh-ink);
-  text-decoration: none;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--sh-ink);
-    color: var(--sh-ink);
-  }
 }
 
 .bigNumber {
@@ -105,16 +212,215 @@
   color: var(--sh-orange-text);
 }
 
-/* Barre empilée de répartition des criticités : segments séparés par un
-   filet blanc de 2px, valeurs écrites dans la légende. */
-.stack {
-  display: flex;
-  gap: 2px;
-  height: 1rem;
-  background-color: var(--sh-surface);
+.heroBack {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+  }
 }
 
-.stackEmpty {
-  height: 1rem;
-  background-color: var(--sh-chip);
+/* Sélecteur d'univers dans le bandeau : onglets carrés, l'univers courant
+   en orange plein. */
+.universSwitcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a,
+  .universDisabled {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid #555;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    border-color: var(--sh-orange);
+  }
+
+  a[aria-current="page"] {
+    background-color: var(--sh-orange);
+    border-color: var(--sh-orange);
+    color: #000;
+
+    .universCount {
+      background-color: #000;
+      color: #fff;
+    }
+  }
+}
+
+.universDisabled {
+  color: #8f8f8f !important;
+  border-style: dashed !important;
+  cursor: not-allowed;
+}
+
+.universCount {
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  background-color: #333;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universSwitcher a {
+    transition: none;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 0.25rem;
+  color: var(--sh-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  /* trait orange devant le surtitre de chaque section */
+  &::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.75rem;
+    height: 3px;
+    background-color: var(--sh-orange);
+  }
+}
+
+/* « À surveiller » : cartes cliquables, bordure gauche = niveau d'alerte. */
+.watchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+  }
+}
+
+.watchCard {
+  --tone: var(--sh-ink);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1.25rem 1.25rem 1rem;
+  background-color: var(--sh-surface);
+  border: 1px solid var(--sh-line);
+  border-left: 6px solid var(--tone);
+  color: var(--sh-ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0.75rem 1.75rem -1rem rgb(0 0 0 / 0.35);
+    color: var(--sh-ink);
+    border-color: var(--sh-ink);
+    border-left-color: var(--tone);
+    transform: translateY(-2px);
+
+    .watchCta span {
+      transform: translateX(4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sh-orange);
+    outline-offset: 2px;
+  }
+}
+
+.tone_critical {
+  --tone: var(--sh-crit-high);
+}
+
+.tone_warning {
+  --tone: var(--sh-crit-medium);
+}
+
+.tone_info {
+  --tone: #4bb4e6;
+}
+
+.tone_quality {
+  --tone: var(--sh-muted);
+}
+
+.watchIcon {
+  color: var(--tone);
+  font-size: 1.25rem;
+}
+
+.watchValue {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.watchLabel {
+  flex: 1 1 auto;
+}
+
+.watchCta {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--sh-orange-text);
+
+  span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi,
+  .kpi::before,
+  .watchCard,
+  .watchCta span {
+    transition: none;
+  }
+
+  .watchCard:hover,
+  .watchCard:focus-visible {
+    transform: none;
+  }
+}
+
+/* Mobile : chiffres clés en bande horizontale qu'on fait défiler. */
+@media (max-width: 575.98px) {
+  .kpis {
+    grid-auto-columns: 72%;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+
+    > div {
+      scroll-snap-align: start;
+    }
+  }
 }

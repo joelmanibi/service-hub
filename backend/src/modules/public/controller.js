@@ -12,6 +12,16 @@ const { HTTP_STATUS } = require('../../shared/constants');
  * shared/utils/ApiResponse.js. Ne contient aucune logique métier.
  */
 
+const getCatalogMeta = asyncHandler(async (req, res) => {
+  const meta = await publicService.getCatalogMeta();
+  res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Informations sur le catalogue', meta));
+});
+
+const listUnivers = asyncHandler(async (req, res) => {
+  const univers = await publicService.listUnivers();
+  res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des univers', univers));
+});
+
 const listServices = asyncHandler(async (req, res) => {
   const services = await publicService.listServices();
   res.status(HTTP_STATUS.OK).json(new ApiResponse(true, 'Liste des services', services));
@@ -63,6 +73,8 @@ const exportInstances = asyncHandler(async (req, res) => {
 });
 
 module.exports = {
+  getCatalogMeta,
+  listUnivers,
   exportInstances,
   searchInstancesByIp,
   getServiceInstanceSensitive,

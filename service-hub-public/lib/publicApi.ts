@@ -80,6 +80,40 @@ const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3005
 // les liens restent alors relatifs au domaine du site (reverse proxy).
 export const API_ORIGIN = /^https?:\/\//i.test(PUBLIC_API_URL) ? new URL(PUBLIC_API_URL).origin : "";
 
+// Date de la dernière modification d'un service ou d'une instance.
+export async function getPublicCatalogMeta(): Promise<{ lastUpdatedAt: string | null }> {
+  const response = await fetch(`${API_SERVER_URL}/public/meta`);
+
+  if (!response.ok) {
+    throw new Error("Impossible de charger les informations du catalogue.");
+  }
+
+  const body: ApiEnvelope<{ lastUpdatedAt: string | null }> = await response.json();
+  return body.data;
+}
+
+// Univers (page d'accueil) : description courte, offres et nombre de
+// services rattachés, dans l'ordre du référentiel.
+export type PublicUnivers = {
+  id: number;
+  name: string;
+  description: string | null;
+  summary: string | null;
+  offers: string[];
+  serviceCount: number;
+};
+
+export async function getPublicUnivers(): Promise<PublicUnivers[]> {
+  const response = await fetch(`${API_SERVER_URL}/public/univers`);
+
+  if (!response.ok) {
+    throw new Error("Impossible de charger les univers.");
+  }
+
+  const body: ApiEnvelope<PublicUnivers[]> = await response.json();
+  return body.data;
+}
+
 export async function getPublicServices(): Promise<PublicService[]> {
   const response = await fetch(`${API_SERVER_URL}/public/services`);
 

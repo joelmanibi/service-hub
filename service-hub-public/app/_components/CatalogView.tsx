@@ -23,6 +23,7 @@ export type CatalogInitialFilters = {
   perimetre?: string;
   criticite?: string;
   type?: string;
+  univers?: string;
 };
 
 type CatalogViewProps = {
@@ -95,6 +96,7 @@ function initialSelectedFrom(filters: CatalogInitialFilters): Record<string, str
   if (filters.perimetre) selected.perimetre = [filters.perimetre];
   if (filters.criticite) selected.criticite = [filters.criticite];
   if (filters.type) selected.type = [filters.type];
+  if (filters.univers) selected.univers = [filters.univers];
   return selected;
 }
 

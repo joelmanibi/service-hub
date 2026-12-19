@@ -18,6 +18,7 @@ import ExportInstancesButton, { type ExportFilter } from "./ExportInstancesButto
 import { CRITICALITIES, UNKNOWN_LABEL, isInService, plural } from "./serviceMeta";
 import { useFacetFilter, type Facet } from "./useFacetFilter";
 import { decorateStatus, renderCriticalityLabel } from "./facetDecorations";
+import { hasPreproduction } from "./environments";
 import styles from "./CatalogView.module.scss";
 
 type InstanceListViewProps = {
@@ -28,7 +29,12 @@ type InstanceListViewProps = {
   // bandeau du service (pas de bandeau propre, ni de colonne/filtre Service).
   service?: PublicService;
   loadError: boolean;
+  // Filtres appliqués à l'ouverture (liens « À surveiller » de la vue
+  // d'ensemble), par clé de filtre : statut, preprod, criticite, univers...
+  initialSelected?: Record<string, string[]>;
 };
+
+export const PREPROD_LABELS = { with: "Avec préproduction", without: "Sans préproduction" } as const;
 
 const PAGE_SIZE = 20;
 
@@ -36,7 +42,8 @@ const joinNames = (items: { name: string }[]) => (items.length > 0 ? items.map((
 const orUnknown = (items: { name: string }[]) => (items.length > 0 ? items.map((item) => item.name) : [UNKNOWN_LABEL]);
 
 function buildFacets(servicesById: Map<number, PublicService>, isGlobal: boolean): Facet<PublicInstance>[] {
-  const serviceOf = (instance: PublicInstance) => (instance.service ? servicesById.get(instance.service.id) : undefined);
+  const serviceOf = (instance: PublicInstance) =>
+    instance.service ? servicesById.get(instance.service.id) : undefined;
 
   // Ordre de la maquette : statut, POD, périmètre et criticité du service,
   // pays ; puis les filtres secondaires repliés.
@@ -70,7 +77,7 @@ function buildFacets(servicesById: Map<number, PublicService>, isGlobal: boolean
           const service = serviceOf(instance);
           return service ? [service.criticality] : [];
         },
-      }
+      },
     );
   }
 
@@ -85,10 +92,44 @@ function buildFacets(servicesById: Map<number, PublicService>, isGlobal: boolean
     });
   }
 
+  if (isGlobal) {
+    facets.push({
+      key: "univers",
+      title: "Univers du service",
+      defaultOpen: false,
+      labelsOf: (instance) => {
+        const univers = serviceOf(instance)?.univers;
+        return univers ? [univers.name] : [];
+      },
+    });
+  }
+
   facets.push(
-    { key: "environnement", title: "Environnement", defaultOpen: false, labelsOf: (instance) => orUnknown(instance.environments) },
-    { key: "hebergement", title: "Hébergement", defaultOpen: false, labelsOf: (instance) => orUnknown(instance.hostings) },
-    { key: "plateforme", title: "Plateforme", defaultOpen: false, labelsOf: (instance) => orUnknown(instance.platforms) }
+    {
+      key: "preprod",
+      title: "Préproduction",
+      variant: "rows",
+      defaultOpen: false,
+      labelsOf: (instance) => [hasPreproduction(instance.environments) ? PREPROD_LABELS.with : PREPROD_LABELS.without],
+    },
+    {
+      key: "environnement",
+      title: "Environnement",
+      defaultOpen: false,
+      labelsOf: (instance) => orUnknown(instance.environments),
+    },
+    {
+      key: "hebergement",
+      title: "Hébergement",
+      defaultOpen: false,
+      labelsOf: (instance) => orUnknown(instance.hostings),
+    },
+    {
+      key: "plateforme",
+      title: "Plateforme",
+      defaultOpen: false,
+      labelsOf: (instance) => orUnknown(instance.platforms),
+    },
   );
 
   return facets;
@@ -108,12 +149,18 @@ function matchesSearch(instance: PublicInstance, query: string): boolean {
  * section de la fiche d'un service. Tableau par défaut, cartes en option ;
  * recherche et filtres en mémoire ; export réservé aux utilisateurs connectés.
  */
-export default function InstanceListView({ instances, services, service, loadError }: InstanceListViewProps) {
+export default function InstanceListView({
+  instances,
+  services,
+  service,
+  loadError,
+  initialSelected,
+}: InstanceListViewProps) {
   const isGlobal = !service;
   const [view, setView] = useState<ListView>("table");
   const servicesById = useMemo(() => new Map(services.map((item) => [item.id, item])), [services]);
   const facets = useMemo(() => buildFacets(servicesById, isGlobal), [servicesById, isGlobal]);
-  const filter = useFacetFilter({ items: instances, facets, matchesSearch, pageSize: PAGE_SIZE });
+  const filter = useFacetFilter({ items: instances, facets, matchesSearch, pageSize: PAGE_SIZE, initialSelected });
 
   const inServiceCount = instances.filter((instance) => isInService(instance.statutInstance?.name)).length;
   const countryCount = new Set(instances.map((instance) => instance.country?.id).filter(Boolean)).size;
@@ -188,7 +235,9 @@ export default function InstanceListView({ instances, services, service, loadErr
                     {isGlobal && <th scope="col">Service</th>}
                     <th scope="col">Pays</th>
                     <th scope="col">POD</th>
-                    <th scope="col" className="d-none d-xxl-table-cell">Environnements</th>
+                    <th scope="col" className="d-none d-xxl-table-cell">
+                      Environnements
+                    </th>
                     <th scope="col">Hébergement</th>
                     <th scope="col">Statut</th>
                   </tr>
@@ -213,8 +262,12 @@ export default function InstanceListView({ instances, services, service, loadErr
                               ) : (
                                 "—"
                               )}
-                              {instanceService && <CriticalityBadge criticality={instanceService.criticality} size="sm" />}
-                              {instanceService && <PerimetreTag perimetre={instanceService.perimetreExploitation} size="sm" />}
+                              {instanceService && (
+                                <CriticalityBadge criticality={instanceService.criticality} size="sm" />
+                              )}
+                              {instanceService && (
+                                <PerimetreTag perimetre={instanceService.perimetreExploitation} size="sm" />
+                              )}
                             </div>
                           </td>
                         )}

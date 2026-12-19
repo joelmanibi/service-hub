@@ -1,0 +1,234 @@
+// Page d'accueil des univers. Animations sobres : apparition décalée des
+// éléments, barre orange et légère élévation au survol. Tout est coupé si
+// l'utilisateur a demandé à réduire les animations.
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-48px, 48px, 0);
+  }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  // Trame orange très discrète qui glisse lentement en fond de bandeau.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -48px -48px 0 auto;
+    width: min(60%, 44rem);
+    background-image: radial-gradient(rgba(255, 121, 0, 0.35) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to left, #000 20%, transparent 90%);
+    animation: drift 18s linear infinite alternate;
+    pointer-events: none;
+  }
+}
+
+.reveal {
+  animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.5rem;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+  background-color: var(--sh-surface);
+  border: 1px solid var(--sh-line);
+  color: var(--sh-ink);
+  text-decoration: none;
+  animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  // Barre orange en haut de la tuile, qui se déploie au survol.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px auto;
+    height: 4px;
+    background-color: var(--sh-orange);
+    transform: scaleX(0.18);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+}
+
+.tileLink {
+  &:hover,
+  &:focus-visible {
+    color: var(--sh-ink);
+    transform: translateY(-4px);
+    border-color: var(--sh-ink);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .arrow {
+      transform: translateX(6px);
+    }
+
+    .icon {
+      background-color: var(--sh-orange);
+      color: #000;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sh-orange);
+    outline-offset: 3px;
+  }
+}
+
+.tileMuted {
+  &::before {
+    background-color: var(--sh-line);
+  }
+
+  .acronym {
+    color: var(--sh-muted);
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.5rem;
+  background-color: var(--sh-black);
+  color: var(--sh-orange);
+  outline: 1px solid var(--sh-icon-ring);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.index {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--sh-muted);
+  letter-spacing: 0.08em;
+}
+
+.acronym {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sh-orange-text);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.summary {
+  margin: 0;
+  color: var(--sh-muted);
+}
+
+.offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    background-color: var(--sh-chip);
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sh-line-soft);
+}
+
+.count {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cta {
+  font-weight: 700;
+  color: var(--sh-orange-text);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background-color: var(--sh-chip);
+  color: var(--sh-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .reveal,
+  .tile {
+    animation: none;
+  }
+
+  .tile,
+  .tile::before,
+  .arrow,
+  .icon {
+    transition: none;
+  }
+
+  .tileLink:hover,
+  .tileLink:focus-visible {
+    transform: none;
+  }
+}

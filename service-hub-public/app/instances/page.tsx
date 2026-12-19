@@ -6,7 +6,19 @@ export const metadata: Metadata = {
   title: "Instances — ServiceHub",
 };
 
-export default async function InstancesPage() {
+// Filtres pré-appliqués depuis l'URL (liens de la vue d'ensemble) :
+// ?statut=&preprod=&criticite=&univers=, une valeur par paramètre.
+const URL_FILTERS = ["statut", "preprod", "criticite", "univers", "pod", "pays"] as const;
+
+export default async function InstancesPage({ searchParams }: PageProps<"/instances">) {
+  const params = await searchParams;
+  const initialSelected: Record<string, string[]> = {};
+  for (const key of URL_FILTERS) {
+    const value = params[key];
+    const first = Array.isArray(value) ? value[0] : value;
+    if (first) initialSelected[key] = [first];
+  }
+
   let instances: Awaited<ReturnType<typeof getPublicInstances>> = [];
   let services: Awaited<ReturnType<typeof getPublicServices>> = [];
   let loadError = false;
@@ -17,5 +29,14 @@ export default async function InstancesPage() {
     loadError = true;
   }
 
-  return <InstanceListView instances={instances} services={services} loadError={loadError} />;
+  // `key` : remonte la vue quand l'URL change, pour réappliquer les filtres.
+  return (
+    <InstanceListView
+      key={JSON.stringify(initialSelected)}
+      instances={instances}
+      services={services}
+      loadError={loadError}
+      initialSelected={initialSelected}
+    />
+  );
 }

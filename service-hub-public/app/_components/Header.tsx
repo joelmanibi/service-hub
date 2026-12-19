@@ -16,7 +16,8 @@ type NavLink = { href: string; label: string; isActive: (path: string) => boolea
 // (/services/[id]/instances/[instanceId]) ; "Mes clés d'API" n'apparaît
 // qu'une fois connecté.
 const NAV_LINKS: NavLink[] = [
-  { href: "/", label: "Vue d'ensemble", isActive: (path) => path === "/" },
+  { href: "/", label: "Accueil", isActive: (path) => path === "/" },
+  { href: "/vue-ensemble", label: "Vue d'ensemble", isActive: (path) => path.startsWith("/vue-ensemble") },
   {
     href: "/catalogue",
     label: "Catalogue",

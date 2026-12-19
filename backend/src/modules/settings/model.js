@@ -141,6 +141,26 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING(255),
         allowNull: true,
       },
+      // Description courte (français) affichée sur la page d'accueil du
+      // site public.
+      summary: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+      // Offres de l'univers : stockées une par ligne, exposées en tableau.
+      offers: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+        get() {
+          const raw = this.getDataValue('offers');
+          return raw ? raw.split('\n').map((offer) => offer.trim()).filter(Boolean) : [];
+        },
+        set(value) {
+          const list = Array.isArray(value) ? value : [];
+          const cleaned = list.map((offer) => String(offer).trim()).filter(Boolean);
+          this.setDataValue('offers', cleaned.length ? cleaned.join('\n') : null);
+        },
+      },
     },
     {
       tableName: 'univers',

@@ -34,3 +34,8 @@ export function flagSrc(countryName: string): string | null {
   const code = FLAG_BY_COUNTRY[normalize(countryName).replace(/’/g, "'")];
   return code ? `/flags/${code}.png` : null;
 }
+
+/** Code ISO 3166 alpha-2 (minuscules) du pays, ou null s'il est inconnu. */
+export function countryIso2(countryName: string): string | null {
+  return FLAG_BY_COUNTRY[normalize(countryName).replace(/’/g, "'")] ?? null;
+}

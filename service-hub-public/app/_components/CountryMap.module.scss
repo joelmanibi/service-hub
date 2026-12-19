@@ -1,0 +1,149 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.125rem;
+}
+
+.circleSwatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.125rem;
+  border: 2px solid var(--sh-ink);
+  border-radius: 50%;
+  background: var(--sh-surface);
+}
+
+.stage {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Pays non couverts : fond neutre ; frontières en couleur de surface. */
+.land,
+.covered {
+  stroke: var(--sh-surface);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.covered {
+  transition:
+    opacity 0.2s ease,
+    stroke 0.2s ease;
+}
+
+/* pays dont le cercle est survolé */
+.coveredActive {
+  stroke: var(--sh-ink);
+  stroke-width: 2.5;
+}
+
+.land {
+  fill: var(--sh-chip);
+}
+
+.bubbleLink {
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible .bubble {
+    stroke: var(--sh-orange);
+    stroke-width: 4;
+  }
+}
+
+.leader {
+  stroke: var(--sh-ink);
+  stroke-width: 1.5;
+}
+
+.anchorDot {
+  fill: var(--sh-ink);
+}
+
+.hit {
+  fill: transparent;
+}
+
+.bubble {
+  fill: var(--sh-surface);
+  fill-opacity: 0.92;
+  stroke: var(--sh-ink);
+  stroke-width: 2;
+  transition: stroke 0.15s ease;
+}
+
+.bubbleActive {
+  stroke: var(--sh-orange);
+  stroke-width: 3;
+}
+
+.bubbleLabel {
+  fill: var(--sh-ink);
+  font-size: 21px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 11rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--sh-strong-bg);
+  color: var(--sh-strong-fg);
+  font-size: 0.875rem;
+  transform: translate(-50%, calc(-100% - 0.5rem));
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tooltipPod {
+  opacity: 0.8;
+}
+
+.note {
+  margin: 0;
+  color: var(--sh-muted);
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .covered,
+  .bubble {
+    transition: none;
+  }
+}

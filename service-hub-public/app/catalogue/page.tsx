@@ -17,6 +17,7 @@ export default async function CataloguePage({ searchParams }: PageProps<"/catalo
     perimetre: firstValue(params.perimetre),
     criticite: firstValue(params.criticite),
     type: firstValue(params.type),
+    univers: firstValue(params.univers),
   };
 
   let services: Awaited<ReturnType<typeof getPublicServices>> = [];

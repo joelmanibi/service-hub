@@ -186,3 +186,102 @@ body {
   background-color: var(--sh-strong-bg);
   color: var(--sh-strong-fg);
 }
+
+/* ------------------------------------------------------------------
+   Animations de la vue d'ensemble. Uniquement si l'utilisateur n'a pas
+   demandé à réduire les animations ; les effets liés au défilement
+   (animation-timeline) ne s'appliquent que dans les navigateurs qui les
+   gèrent : ailleurs, le contenu s'affiche simplement, sans effet.
+   ------------------------------------------------------------------ */
+@keyframes sh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sh-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sh-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sh-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Apparition au chargement, décalée par --i (index). */
+  .sh-enter {
+    animation: sh-fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  /* Changement d'onglet : le nouveau contenu glisse en fondu. */
+  .sh-swap {
+    animation: sh-fade-in 0.35s ease-out both;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Section qui apparaît en remontant à mesure qu'on défile. */
+    .sh-reveal {
+      animation: sh-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+
+    /* Barres qui se déploient quand elles entrent à l'écran. */
+    .sh-grow {
+      transform-origin: left center;
+      animation: sh-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+
+    /* Cercles de la carte : suivent l'entrée à l'écran de la carte. */
+    .sh-map-timeline {
+      view-timeline: --sh-map block;
+    }
+
+    .sh-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sh-pop linear both;
+      animation-timeline: --sh-map;
+      animation-range: entry 20% cover 45%;
+    }
+  }
+
+  html:has(.sh-smooth) {
+    scroll-behavior: smooth;
+  }
+}

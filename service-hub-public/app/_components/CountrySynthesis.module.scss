@@ -18,12 +18,24 @@
 }
 
 .eyebrow {
-  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 0.25rem;
   color: var(--sh-muted);
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+
+  /* trait orange devant le surtitre de chaque section */
+  &::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.75rem;
+    height: 3px;
+    background-color: var(--sh-orange);
+  }
 }
 
 .panelTitle {
@@ -53,7 +65,8 @@
 }
 
 .high {
-  background-color: var(--sh-orange);
+  /* Même rouge que la criticité HIGH partout ailleurs sur le site. */
+  background-color: var(--sh-crit-high);
 }
 
 .other {
@@ -172,5 +185,40 @@
 @media (max-width: 575.98px) {
   .row {
     grid-template-columns: 1.75rem 7rem minmax(0, 1fr);
+  }
+}
+
+/* Cible d'ancre du sous-menu : ne pas passer sous l'en-tête et le
+   sous-menu fixés. */
+.anchor {
+  scroll-margin-top: 8.5rem;
+}
+
+/* Bascule Classement / Carte */
+.switch {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  border: 1px solid var(--sh-ink);
+}
+
+.switchButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--sh-ink);
+  font-weight: 700;
+
+  &[aria-pressed="true"] {
+    background: var(--sh-ink);
+    color: var(--sh-surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sh-orange);
+    outline-offset: 2px;
   }
 }

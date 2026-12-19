@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import UniversTable from "./UniversTable";
-import UniversFormModal, { type UniversFormValues } from "./UniversFormModal";
+import UniversFormModal, { splitOffers, type UniversFormValues } from "./UniversFormModal";
 import ConfirmDeleteUniversModal from "./ConfirmDeleteUniversModal";
 import Pagination from "@/components/common/Pagination";
 import { listUnivers, createUnivers, updateUnivers, deleteUnivers, type Univers } from "@/services/univers.service";
@@ -61,6 +61,8 @@ export default function UniversPanel() {
     const created = await createUnivers({
       name: values.name,
       description: values.description || undefined,
+      summary: values.summary ?? "",
+      offers: splitOffers(values.offers),
     });
 
     closeModal();
@@ -72,6 +74,8 @@ export default function UniversPanel() {
     const updated = await updateUnivers(univers.id, {
       name: values.name,
       description: values.description || undefined,
+      summary: values.summary ?? "",
+      offers: splitOffers(values.offers),
     });
 
     closeModal();

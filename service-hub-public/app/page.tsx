@@ -1,16 +1,15 @@
-import { getPublicInstances, getPublicServices } from "@/lib/publicApi";
-import OverviewView from "./_components/OverviewView";
+import { getPublicUnivers, type PublicUnivers } from "@/lib/publicApi";
+import UniversHome from "./_components/UniversHome";
 
 export default async function Home() {
-  let services: Awaited<ReturnType<typeof getPublicServices>> = [];
-  let instances: Awaited<ReturnType<typeof getPublicInstances>> = [];
+  let univers: PublicUnivers[] = [];
   let loadError = false;
 
   try {
-    [services, instances] = await Promise.all([getPublicServices(), getPublicInstances()]);
+    univers = await getPublicUnivers();
   } catch {
     loadError = true;
   }
 
-  return <OverviewView services={services} instances={instances} loadError={loadError} />;
+  return <UniversHome univers={univers} loadError={loadError} />;
 }
